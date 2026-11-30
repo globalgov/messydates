@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,506 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.1" id="messydates-111">messydates 1.1.1<a class="anchor" aria-label="anchor" href="#messydates-111"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="messydates-120">messydates 1.2.0<a class="anchor" aria-label="anchor" href="#messydates-120"></a></h2>
+<div class="section level3">
+<h3 id="package-1-2-0">Package<a class="anchor" aria-label="anchor" href="#package-1-2-0"></a></h3>
+<ul><li>Added <code>vctrs</code> and <code>graphics</code> to Imports and <code>tibble</code> to Suggests</li>
+<li>Added <code>data-raw/benchmark.R</code> to time parsing and resolution</li>
+<li>Improved <code>pushrelease.yml</code> to take the version number from <code>DESCRIPTION</code>
+</li>
+<li>Updated <code>CONTRIBUTING.md</code> with naming rules</li>
+<li>Grouped the website reference by the three steps of the workflow: retain, reason, and resolve</li>
+<li>Added equivalence test to compare parsing, expansion, and resolution with reference</li>
+</ul></div>
+<div class="section level3">
+<h3 id="class-1-2-0">Class<a class="anchor" aria-label="anchor" href="#class-1-2-0"></a></h3>
+<ul><li>Improved <code>mdate</code> and <code>mduration</code> to be built on <code>vctrs</code>
+<ul><li>
+<code>class(x)</code> is now <code>c("mdate", "vctrs_vctr")</code>
+</li>
+<li>Columns keep their class in data frames, tibbles, <code>dplyr</code>, and <code>tidyr</code>
+</li>
+<li>Tibbles show the column type as <code>&lt;mdate&gt;</code> or <code>&lt;mdur&gt;</code>
+</li>
+<li>
+<code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> combines <code>mdate</code> with character, <code>Date</code>, and <code>POSIXct</code> values</li>
+<li>
+<code>c(x)</code> on a single <code>mdate</code> keeps its class</li>
+<li>Text that names no date is still an error in <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> and <code>[&lt;-</code>
+</li>
+</ul></li>
+<li>Accelerated <code>[</code>, <code>[[</code>, <code>[&lt;-</code>, <code>[[&lt;-</code>, <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, <code><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep()</a></code>, and <code><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique()</a></code>
+<ul><li>The <code>vctrs</code> methods replace hand-written ones that parsed each value again</li>
+<li>
+<code><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list()</a></code> and <code><a href="https://rdrr.io/r/base/duplicated.html" class="external-link">duplicated()</a></code> also come from <code>vctrs</code> now</li>
+<li>More than 1000x faster for <code>c(x, x)</code> and <code>rep(x, 3)</code> on 10,000 values</li>
+<li>~175x faster for <code>x[1:100] &lt;- y</code> on 10,000 values</li>
+<li>More than 3x faster for <code>x[i]</code> and <code>unique(x)</code> on 10,000 values</li>
+</ul></li>
+<li>Added <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> as the empty set, a value that is known to contain no date
+<ul><li>ISO 8601-2 requires a set to have a member; <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> extends the standard</li>
+<li>Added <code><a href="../reference/operate_statements.html">date_is_empty()</a></code> to test for it; <code>NA</code> is not the empty set</li>
+<li>
+<code><a href="../reference/convert_expand.html">compatible_dates()</a></code> gives no dates for it</li>
+<li>
+<code><a href="../reference/resolve_extrema.html">vmin()</a></code>, the other <code>v*()</code> functions, and <code><a href="../reference/component_extract.html">precision()</a></code> give <code>NA</code>
+</li>
+<li>
+<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="../reference/resolve_tendency.html">modal()</a></code>, and <code><a href="../reference/resolve_probabilistically.html">random()</a></code> leave it out</li>
+<li>
+<code><a href="../reference/parse_tag.html">tag_approximate()</a></code>, <code><a href="../reference/parse_tag.html">tag_uncertain()</a></code>, <code>+</code>, and <code>-</code> give <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> again</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="parsing-1-2-0">Parsing<a class="anchor" aria-label="anchor" href="#parsing-1-2-0"></a></h3>
+<ul><li>Renamed <code><a href="../reference/defunct.html">md_problems()</a></code> to <code><a href="../reference/parse_problems.html">parse_problems()</a></code>
+</li>
+<li>Changed <code><a href="../reference/coerce_to.html">as_messydate()</a></code> to keep an unspecified month or day as <code>XX</code>
+<ul><li>
+<code>"1993-01-XX"</code> was written as <code>"1993-01"</code>; the record that a day exists is now kept</li>
+<li>
+<code>0</code>, <code>00</code>, <code>??</code>, and <code>NA</code> in a month or day are read as <code>XX</code>, e.g. <code>"1993-01-00"</code> gave <code>"1993-01-XX-"</code>
+</li>
+<li>Both forms have the same possible dates, and the resolution functions give the same results</li>
+<li>
+<code><a href="../reference/parse_tag.html">tag_approximate()</a></code>, <code><a href="../reference/parse_tag.html">tag_uncertain()</a></code>, and <code><a href="../reference/parse_tag.html">tag_unspecified()</a></code> keep <code>XX</code>, and do not tag it</li>
+</ul></li>
+<li>Changed <code><a href="../reference/coerce_to.html">as_messydate()</a></code> to keep the braces of a set with one member
+<ul><li>
+<code>"{1993-01-01..1993-01-31}"</code> (all the days) and <code>"[1993-01-01..1993-01-31]"</code> (one of them) were written as a bare range</li>
+<li>
+<code><a href="https://lubridate.tidyverse.org/reference/year.html" class="external-link">year()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code>, and <code><a href="https://lubridate.tidyverse.org/reference/day.html" class="external-link">day()</a></code> read a set with one member</li>
+</ul></li>
+<li>Fixed <code><a href="../reference/coerce_to.html">as_messydate()</a></code> on a date with a weekday name in front
+<ul><li>
+<code>"Thu Sep 01 2016"</code> gave <code>"2016 thu-09-01"</code>, and <code>"Thu, 01 Sep 2016"</code> gave <code>"thu 01-09-2016"</code>
+</li>
+<li>
+<code>"Thursday, September 1, 2016"</code> lost its day, and now gives <code>"2016-09-01"</code>
+</li>
+<li>
+<code>"Sept"</code> is read as September</li>
+</ul></li>
+<li>Renamed the annotation functions to <code>tag_*()</code>
+<ul><li>
+<code><a href="../reference/defunct.html">approximate()</a></code> is now <code><a href="../reference/parse_tag.html">tag_approximate()</a></code>
+</li>
+<li>
+<code><a href="../reference/defunct.html">uncertain()</a></code> is now <code><a href="../reference/parse_tag.html">tag_uncertain()</a></code>
+</li>
+<li>
+<code><a href="../reference/defunct.html">on_or_before()</a></code> is now <code><a href="../reference/parse_tag.html">tag_before()</a></code>
+</li>
+<li>
+<code><a href="../reference/defunct.html">on_or_after()</a></code> is now <code><a href="../reference/parse_tag.html">tag_after()</a></code>
+</li>
+</ul></li>
+<li>Changed <code><a href="../reference/parse_tag.html">tag_approximate()</a></code> and <code><a href="../reference/parse_tag.html">tag_uncertain()</a></code> to tag the finest component by default
+<ul><li>
+<code>tag_approximate("2012-06-15")</code> gives <code>"2012-06-~15"</code>, not <code>"2012-06-15~"</code>
+</li>
+<li>Added <code>component = "date"</code> to tag the whole date</li>
+</ul></li>
+<li>Improved <code><a href="../reference/parse_tag.html">tag_approximate()</a></code> and <code><a href="../reference/parse_tag.html">tag_uncertain()</a></code> to write the fewest marks
+<ul><li>A tag that is already there is not added again: <code>tag_approximate("~2012")</code> gives <code>"~2012"</code>
+</li>
+<li>A wider tag replaces the marks that it covers: <code>tag_approximate("2012-~06", "date")</code> gives <code>"2012-06~"</code>
+</li>
+<li>
+<code>~</code> and <code>?</code> on the same component become <code>%</code>
+</li>
+<li>Each end of a range and each member of a set is tagged</li>
+</ul></li>
+<li>Fixed <code>tag_uncertain("~2012", "day")</code> giving <code>"~2012-XX-?NA"</code>; a missing component is not tagged</li>
+<li>Added <code><a href="../reference/parse_tag.html">tag_unspecified()</a></code> to replace the digits of a component with <code>X</code>
+</li>
+<li>Added <code><a href="../reference/parse_tag.html">untag()</a></code> to remove <code>~</code>, <code>?</code>, <code>%</code>, and the <code>..</code> of an open range</li>
+<li>Improved <code><a href="../reference/parse_tag.html">tag_before()</a></code> and <code><a href="../reference/parse_tag.html">tag_after()</a></code> on a closed range to keep the bounding end
+<ul><li>
+<code>tag_before("2010..2012")</code> gives <code>"..2012"</code>, not <code>"..2010..2012"</code>
+</li>
+<li>A value that is already open, and a set, stay as they are</li>
+</ul></li>
+<li>Fixed missing values in <code><a href="../reference/parse_tag.html">tag_approximate()</a></code> and <code><a href="../reference/parse_tag.html">tag_uncertain()</a></code> to give <code>NA</code>
+</li>
+<li>Fixed <code><a href="../reference/coerce_to.html">as_messydate()</a></code> on a list to give an <code>mdate</code> vector, not a list
+<ul><li>An empty element gives <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>, and an element that is only <code>NA</code> gives <code>NA</code>
+</li>
+<li>Added <code>collapse = FALSE</code> to keep a range that covers a whole month or year</li>
+</ul></li>
+<li>Accelerated <code><a href="../reference/coerce_to.html">as_messydate()</a></code> (closes <a href="https://github.com/globalgov/messydates/issues/105" class="external-link">#105</a>)
+<ul><li>Prose and time steps run only on elements that can hold prose or a time</li>
+<li>Prose that occurs more than once in a vector is interpreted once</li>
+<li>Range and set members are padded together</li>
+<li>~9x faster for 6,000 plain ISO dates</li>
+<li>~45x faster for 6,000 mixed ISO, prose, and range values</li>
+</ul></li>
+<li>Improved the prose parser of <code><a href="../reference/coerce_to.html">as_messydate()</a></code> (closes <a href="https://github.com/globalgov/messydates/issues/102" class="external-link">#102</a>)
+<ul><li>Added <code>lang = "fr"</code> to read French prose, e.g. <code>"vers 1910"</code> or <code>"mai 1997"</code>
+<ul><li>Reads the same forms as English: qualifiers, open ranges, and connectives</li>
+<li>Also decades, centuries (<code>"XIXe siècle"</code>), eras (<code>"av. J.-C."</code>), and seasons</li>
+<li>Accents may be left out; spelled-out numbers are read in English only</li>
+</ul></li>
+<li>Uses one table of English month names</li>
+<li>Fixed lower-casing by the session locale, e.g. <code>"APRIL"</code> under Turkish</li>
+<li>Fixed a century before the common era dropping its era
+<ul><li>
+<code>"the 5th century BC"</code> gave <code>"04XX"</code> and now gives <code>"-04XX"</code>
+</li>
+</ul></li>
+</ul></li>
+<li>Improved <code><a href="../reference/coerce_to.html">as_messydate()</a></code> on numbers from spreadsheets
+<ul><li>Added <code>origin</code> to read serial day counts
+<ul><li>
+<code>origin = "excel"</code> reads the 1900 date system of Excel</li>
+<li>
+<code>origin = "excel1904"</code> reads the 1904 system of older Excel for Mac</li>
+<li>Any other date is the day that counts as zero</li>
+<li>A fractional part becomes a time of day</li>
+<li>Serial 60, the 29 February 1900 of Excel, becomes <code>NA</code> with a warning</li>
+</ul></li>
+<li>Fixed serial numbers kept as text: <code>as_messydate(36892)</code> gave <code>"36892"</code>
+<ul><li>Without <code>origin</code>, whole numbers up to 9999 are still years</li>
+<li>Valid eight-digit numbers are read as YYYYMMDD</li>
+<li>Other numbers become <code>NA</code> with a warning that names <code>origin</code>
+</li>
+</ul></li>
+</ul></li>
+<li>Improved <code><a href="../reference/coerce_to.html">as_messydate()</a></code> on two-digit years
+<ul><li>Fixed two-digit years placed in the first century
+<ul><li>
+<code>"1/1/29"</code> gave <code>"0001-01-29"</code> and now gives <code>"XX29-01-01"</code>
+</li>
+<li>
+<code>"010221"</code> with <code>resequence = "dmy"</code> gave <code>"0021-02-01"</code>
+</li>
+</ul></li>
+<li>Added <code>pivot</code> to place two-digit years in a 100-year window, e.g. <code>1930</code>
+</li>
+<li>Fixed a month name with a two-digit year, as Excel shows a month
+<ul><li>
+<code>"May-97"</code> gave an error and now gives <code>"XX97-05"</code>
+</li>
+</ul></li>
+<li>Dates with slashes and a two-digit last component are read year last</li>
+<li>A two-digit year written first (<code>"39-01-01"</code>) is still read as written</li>
+</ul></li>
+<li>Fixed a qualifier on a prose range marking only the last end
+<ul><li>
+<code>"approximately 2019-01-01..2019-01-05"</code> gave <code>"2019-01-01..2019-01-05~"</code>
+</li>
+<li>
+<code>"circa 1990..1995"</code> gave <code>"~1995"</code> and now gives <code>"~1990..~1995"</code>
+</li>
+<li>A qualifier before two days now marks both days
+<ul><li>
+<code>"approximately between 1 and 5 January 2019"</code> lost its qualifier</li>
+</ul></li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="resolution-1-2-0">Resolution<a class="anchor" aria-label="anchor" href="#resolution-1-2-0"></a></h3>
+<ul><li>Fixed <code><a href="../reference/resolve_extrema.html">vmin()</a></code>, <code><a href="../reference/resolve_extrema.html">vmax()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> on a trailing <code>XX</code>, e.g. <code>vmax("1993-01-XX")</code> gives <code>"1993-01-31"</code>
+</li>
+<li>Added <code><a href="https://rdrr.io/r/base/range.html" class="external-link">range()</a></code> for <code>mdate</code>, which gives <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> together
+<ul><li>It gave the earliest and latest elements unresolved, e.g. <code>"2011-06"</code>
+</li>
+</ul></li>
+<li>Documented what <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> mean for messy dates, and how they differ from <code><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort()</a></code> and <code>&lt;</code>
+</li>
+<li>Changed <code><a href="../reference/resolve_tendency.html">vmean()</a></code>, <code><a href="../reference/resolve_tendency.html">vmedian()</a></code>, <code><a href="../reference/resolve_tendency.html">vmodal()</a></code>, and <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code> to give an <code>mdate</code>
+<ul><li>As <code><a href="../reference/resolve_extrema.html">vmin()</a></code> and <code><a href="../reference/resolve_extrema.html">vmax()</a></code> do, so that <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code> works on each result</li>
+<li>
+<code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="../reference/resolve_tendency.html">modal()</a></code>, and <code><a href="../reference/resolve_probabilistically.html">random()</a></code> also give an <code>mdate</code>
+</li>
+<li>Added <code>test-resolve_contract.R</code>, with the rules that all resolution functions obey</li>
+</ul></li>
+<li>Fixed <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code> and <code><a href="../reference/resolve_tendency.html">vmean()</a></code> on dates before the common era
+<ul><li>
+<code>vmean("-0044-03")</code> gave <code>"44-03-16"</code> and now gives <code>"-0044-03-16"</code>
+</li>
+<li>A BCE date with a date-time gave an error; the mean is then of the days</li>
+</ul></li>
+<li>Fixed <code><a href="../reference/resolve_tendency.html">vmean()</a></code> changing a precise date-time
+<ul><li>
+<code>vmean("2019-01-01 14:30:00+02:00")</code> gave <code>"2019-01-01 12:30:00"</code>
+</li>
+</ul></li>
+<li>Fixed <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code> giving an error for a vector with no dates</li>
+<li>Fixed <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code> ignoring an argument that it does not know</li>
+<li>Fixed the <code>v*()</code> functions dropping the names of <code>x</code>, which <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin()</a></code> keeps</li>
+<li>Improved <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>, <code><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct()</a></code>, <code><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXlt()</a></code>, and <code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code>
+<ul><li>Changed them to state the rule for imprecise values when <code>FUN</code> is not given
+<ul><li>They resolve with <code><a href="../reference/resolve_extrema.html">vmin()</a></code> as before, and say so once in each session</li>
+<li>In 1.3.0 this becomes a warning, and in 1.4.0 an error</li>
+<li>Precise values need no <code>FUN</code>
+</li>
+</ul></li>
+<li>Fixed them dropping further arguments to <code>FUN</code>
+<ul><li>
+<code>as.Date(x, FUN = vmin, approx_range = 3)</code> now widens approximate values</li>
+</ul></li>
+<li>Added <code>FUN</code> to <code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code>, and fixed it giving an error for <code>NA</code>
+</li>
+</ul></li>
+<li>Improved <code><a href="../reference/resolve_probabilistically.html">random()</a></code> and <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code> for approximate and uncertain values
+<ul><li>Added <code>approx_range</code> to widen <code>~</code> and <code>%</code> values with trapezoidal weights
+<ul><li>The weight falls linearly to 0 over the dates that <code>approx_range</code> adds</li>
+<li>This follows the egg-yolk model (Cohn and Gotts 1996)</li>
+<li>Each mark widens by its own component, and each range end by its marks</li>
+<li>
+<code>"1990-03-~01..1990-04-~15", approx_range = 3</code> gives 1990-02-26 to 1990-04-18</li>
+<li>Open ranges, sets, <code>X</code> digits, BCE dates, and date-times are not widened yet</li>
+</ul></li>
+<li>Added <code>uncertain_p</code>, the probability that a <code>?</code> or <code>%</code> value is correct
+<ul><li>One number, or one for each value, e.g. the reliability of each source</li>
+<li>Otherwise <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code> gives <code>NA</code> and <code><a href="../reference/resolve_probabilistically.html">random()</a></code> leaves the value out</li>
+</ul></li>
+<li>Updated their documentation to a help page of its own</li>
+</ul></li>
+<li>Added <code>approx_range</code> to the other resolution functions
+<ul><li>
+<code><a href="../reference/resolve_extrema.html">vmin()</a></code>, <code><a href="../reference/resolve_extrema.html">vmax()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> give the ends of the widened support
+<ul><li>
+<code>vmin("2001-05-16~", approx_range = 3)</code> gives <code>"2001-05-13"</code>
+</li>
+</ul></li>
+<li>
+<code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="../reference/resolve_tendency.html">vmean()</a></code>, and <code><a href="../reference/resolve_tendency.html">vmedian()</a></code> use the weights of <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code>
+</li>
+<li>
+<code><a href="../reference/resolve_tendency.html">modal()</a></code> and <code><a href="../reference/resolve_tendency.html">vmodal()</a></code> give the same result, as the core has the most weight</li>
+</ul></li>
+<li>Added <code>uncertain</code> to the other resolution functions
+<ul><li>
+<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="../reference/resolve_tendency.html">modal()</a></code>, and their <code>v*()</code> forms</li>
+<li>
+<code>uncertain = "drop"</code> gives <code>NA</code> in <code>v*()</code> and leaves values out of the others</li>
+</ul></li>
+<li>Fixed <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, <code><a href="../reference/resolve_extrema.html">vmin()</a></code>, and <code><a href="../reference/resolve_extrema.html">vmax()</a></code>
+<ul><li>A set resolves to the first or last day of any member, in any order
+<ul><li>
+<code>vmax("{2013-01,2012-06}")</code> gave <code>"2012-06"</code> and now gives <code>"2013-01-31"</code>
+</li>
+</ul></li>
+<li>
+<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> gave the wrong value when the first element was not the earliest</li>
+<li>
+<code>%</code> stayed in the result</li>
+<li>Years with unspecified digits resolved to the wrong year
+<ul><li>
+<code>vmin("19XX")</code> gave <code>"1901-01-01"</code> and now gives <code>"1900-01-01"</code>
+</li>
+<li>
+<code>vmax("199X")</code> gave the value unresolved and now gives <code>"1999-12-31"</code>
+</li>
+<li>
+<code>vmin("XX29-01-01")</code> gave <code>"0129-01-01"</code> and now gives <code>"0029-01-01"</code>
+</li>
+<li>
+<code>vmax("-00XX")</code> gave <code>"-0000-12-31"</code> and now gives <code>"0000-12-31"</code>
+</li>
+</ul></li>
+</ul></li>
+<li>Fixed missing values in the resolution functions
+<ul><li>The <code>v*()</code> functions give <code>NA</code>
+</li>
+<li>
+<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> follow base R: with <code>na.rm = FALSE</code>, one <code>NA</code> gives <code>NA</code>
+</li>
+</ul></li>
+<li>Fixed the <code>v*()</code> functions ignoring an argument that they do not know
+<ul><li>
+<code>vmin(x, approx_range = 3)</code> gave the date without widening, and no warning</li>
+<li>A misspelled argument, e.g. <code>aprox_range</code>, is now an error</li>
+</ul></li>
+<li>Accelerated <code><a href="../reference/resolve_extrema.html">vmin()</a></code>, <code><a href="../reference/resolve_extrema.html">vmax()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>
+<ul><li>A resolved plain date does not go through the parser again</li>
+<li>~6x faster for <code><a href="../reference/resolve_extrema.html">vmin()</a></code> on 60,000 ranges</li>
+</ul></li>
+<li>Accelerated <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code><a href="../reference/resolve_tendency.html">modal()</a></code>, <code><a href="../reference/resolve_probabilistically.html">random()</a></code>, and their <code>v*()</code> forms (<a href="https://github.com/globalgov/messydates/issues/105" class="external-link">#105</a>)
+<ul><li>A range expands without being parsed again</li>
+<li>~15x faster for <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code> on 1,000 months and ranges</li>
+</ul></li>
+<li>Accelerated <code><a href="../reference/resolve_tendency.html">vmean()</a></code>, <code><a href="../reference/resolve_tendency.html">vmedian()</a></code>, <code><a href="../reference/resolve_tendency.html">vmodal()</a></code>, and <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code> on months and years
+<ul><li>A whole month or year resolves from its first day and its number of days</li>
+<li>~480x faster for <code><a href="../reference/resolve_tendency.html">vmean()</a></code> on 20,000 months</li>
+</ul></li>
+<li>Accelerated the resolution functions on date-times
+<ul><li>A precise date-time is its own mean, and a result in canonical notation skips the parser</li>
+<li>~2x faster for <code><a href="../reference/resolve_tendency.html">vmean()</a></code> on 5,000 date-times</li>
+</ul></li>
+<li>Accelerated <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code>, <code><a href="../reference/resolve_tendency.html">vmean()</a></code>, and <code><a href="../reference/resolve_tendency.html">vmedian()</a></code> on full dates and ranges
+<ul><li>Full dates and ranges resolve directly, without <code><a href="../reference/convert_expand.html">compatible_dates()</a></code>
+</li>
+<li>~900x faster for <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code> on 63,606 event dates, a quarter of them ranges</li>
+<li>~290x faster for <code><a href="../reference/resolve_tendency.html">vmean()</a></code> on the same dates</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="expansion-1-2-0">Expansion<a class="anchor" aria-label="anchor" href="#expansion-1-2-0"></a></h3>
+<ul><li>Renamed <code><a href="../reference/defunct.html">expand()</a></code> to <code><a href="../reference/convert_expand.html">compatible_dates()</a></code>, gives days only
+<ul><li>Use <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> for a sequence of times</li>
+</ul></li>
+<li>Removed <code><a href="../reference/defunct.html">contract()</a></code>; use <code><a href="../reference/coerce_to.html">as_messydate()</a></code> to give the shortest form of <code>x</code>
+<ul><li>Fixed the shortest form of a range that does not cover whole months or years
+<ul><li>
+<code>"2012-02-01..2013-01-31"</code> was written as <code>"2012-02"</code>
+</li>
+<li>
+<code>"2012-01-01..2013-12-31"</code> was written as <code>"2012"</code>
+</li>
+<li>
+<code>"2012-02-01..2012-02-28"</code> was written as <code>"2012-02"</code>; February 2012 has 29 days</li>
+</ul></li>
+<li>Fixed the shortest form of a set of dates before the common era
+<ul><li>
+<code>{-0050-01-01,-0050-03-01}</code> was written as <code>-0050-01-01..-0050-03-01</code>
+</li>
+</ul></li>
+</ul></li>
+<li>Accelerated <code><a href="../reference/convert_expand.html">compatible_dates()</a></code> on ranges of two full dates (<a href="https://github.com/globalgov/messydates/issues/105" class="external-link">#105</a>)
+<ul><li>Plain ranges and set members are expanded in one step</li>
+<li>~20x faster for 1,000 months and ranges</li>
+<li>~8x faster for 60,000 ranges</li>
+</ul></li>
+<li>Improved <code><a href="../reference/convert_expand.html">compatible_dates()</a></code> with <code>approx_range</code>
+<ul><li>Fixed widening an approximate year from 1 January only
+<ul><li>
+<code>"~2012"</code> with <code>approx_range = 1</code> ended on 2013-01-01, now 2013-12-31</li>
+<li>Widening starts from the first and the last date that the value names</li>
+</ul></li>
+<li>Fixed ranges with <code>~</code> that were not widened</li>
+<li>Fixed open-ended ranges with <code>~</code>, which now give their known end
+<ul><li>
+<code>"..2001-01-~05"</code> with <code>approx_range = 3</code> gave 1998-01-06 to 2001-01-05</li>
+</ul></li>
+<li>Each mark widens by the component that it is written on
+<ul><li>
+<code>"2019-01-01~"</code> widens by days and <code>"2019-01~"</code> by months</li>
+<li>
+<code>"~2019-01-01"</code> and <code>"~2019"</code> widen by years</li>
+<li>
+<code>"2019-~01-~01"</code> widens by months and days</li>
+</ul></li>
+<li>Fixed <code>%</code> being ignored; it marks a value as approximate and uncertain</li>
+</ul></li>
+<li>Fixed <code><a href="../reference/defunct.html">expand()</a></code> with a sub-day <code>by</code> dropping the UTC offset of a range (<a href="https://github.com/globalgov/messydates/issues/107" class="external-link">#107</a>)</li>
+<li>Fixed <code><a href="../reference/convert_expand.html">compatible_dates()</a></code>, <code><a href="../reference/resolve_extrema.html">vmin()</a></code>, and <code><a href="../reference/resolve_extrema.html">vmax()</a></code> on a month or day with one unspecified digit
+<ul><li>
+<code>"2012-1X"</code> stopped with an error, and now gives October to December 2012</li>
+<li>A value with no valid day, e.g. <code>"2012-02-3X"</code>, gives no dates</li>
+</ul></li>
+<li>Fixed <code><a href="../reference/convert_expand.html">compatible_dates()</a></code> reading a year with leading <code>X</code> digits as one range</li>
+<li>Fixed February in a century year that is not a leap year
+<ul><li>
+<code>compatible_dates("1900-02")</code> and <code>vmax("1900-02")</code> gave an error</li>
+</ul></li>
+<li>Fixed <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> and <code><a href="../reference/convert_expand.html">compatible_dates()</a></code> on an invalid element, e.g. <code>""</code>
+</li>
+<li>Fixed missing values in <code><a href="../reference/convert_expand.html">compatible_dates()</a></code> to give <code>NA</code>
+</li>
+</ul></div>
+<div class="section level3">
+<h3 id="extraction-1-2-0">Extraction<a class="anchor" aria-label="anchor" href="#extraction-1-2-0"></a></h3>
+<ul><li>Fixed missing values in <code><a href="../reference/component_extract.html">precision()</a></code> to give <code>NA</code>
+</li>
+<li>Added <code>approx_range</code> to <code><a href="../reference/component_extract.html">precision()</a></code> to count the widened days</li>
+</ul></div>
+<div class="section level3">
+<h3 id="operations-1-2-0">Operations<a class="anchor" aria-label="anchor" href="#operations-1-2-0"></a></h3>
+<ul><li>Changed <code>%intersect%</code> and <code>%union%</code> to work element by element and give an <code>mdate</code>
+<ul><li>The result is in the shortest form, e.g. <code>"2012-01-03..2012-01-05"</code>, not days</li>
+<li>The two sides are recycled to a common length</li>
+<li>An intersection with no days gives <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>, and a missing value gives <code>NA</code>
+</li>
+<li>A <code>?</code> or <code>~</code> on either side is carried to the result</li>
+</ul></li>
+<li>Fixed <code>+</code> and <code>-</code> with <code>"1 year"</code> or <code>"1 month"</code>, which added 365 or 30.42 days
+<ul><li>
+<code>as_messydate("2012-01-01") + "1 year"</code> gave <code>"2012-12-31"</code>, now <code>"2013-01-01"</code>
+</li>
+<li>Months and years shift the calendar with rollback</li>
+<li>Whole months stay whole months</li>
+<li>Added <code>"week"</code> as a unit, which gave an error</li>
+</ul></li>
+<li>Fixed <code>+</code> and <code>-</code> on dates before the common era, which moved them the wrong way
+<ul><li>
+<code>as_messydate("-0050-01-01") + 1</code> gave <code>"-0049-12-31"</code>, now <code>"-0050-01-02"</code>
+</li>
+</ul></li>
+<li>Fixed missing values in <code>+</code> and <code>-</code>, which now give <code>NA</code>
+</li>
+<li>Accelerated <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, and <code>&gt;=</code> on two <code>Date</code> or <code>POSIXt</code> values
+<ul><li>Without an <code>mdate</code> on either side, they give the base R result</li>
+<li>A <code>Date</code> with a <code>POSIXct</code> is still compared by its time, which base R does not do</li>
+<li><blockquote>
+<p>2000x faster for 100,000 <code>Date</code> comparisons while messydates is loaded</p>
+</blockquote></li>
+</ul></li>
+<li>Added <code>approx_range</code> to <code>%l%</code>, <code>%g%</code>, <code>%le%</code>, <code>%ge%</code>, <code>%&gt;&lt;%</code>, and <code>%&gt;=&lt;%</code>
+<ul><li>Each day of an approximate value counts by the trapezoidal weight of <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code>
+</li>
+<li>Call the operator as a function to set it, e.g. <code>`%l%`(x, y, approx_range = 3)</code>
+</li>
+</ul></li>
+<li>Fixed <code>%&gt;&lt;%</code> and <code>%&gt;=&lt;%</code> giving 0 and not <code>NA</code> for a missing value</li>
+<li>Fixed the proportional operators giving <code><a href="https://rdrr.io/r/base/list.html" class="external-link">list()</a></code> for inputs of length 0</li>
+<li>Accelerated <code>%l%</code>, <code>%g%</code>, <code>%le%</code>, <code>%ge%</code>, <code>%&gt;&lt;%</code>, and <code>%&gt;=&lt;%</code>
+<ul><li>A date, month, year, or range is measured from its first and last day</li>
+<li>~17x faster for 60,000 pairs of ranges</li>
+</ul></li>
+<li>Renamed the <code>is_*()</code> predicates to <code>date_is_*()</code>
+<ul><li>
+<code><a href="../reference/defunct.html">is_precise()</a></code>, <code><a href="../reference/defunct.html">is_uncertain()</a></code>, <code><a href="../reference/defunct.html">is_approximate()</a></code>, <code><a href="../reference/defunct.html">is_bce()</a></code>, <code><a href="../reference/defunct.html">is_similar()</a></code>
+</li>
+<li>
+<code><a href="../reference/operate_statements.html">is_messydate()</a></code> keeps its name, because it is a class test</li>
+</ul></li>
+<li>Renamed <code><a href="../reference/defunct.html">is_intersecting()</a></code> and <code><a href="../reference/defunct.html">is_subset()</a></code> to <code><a href="../reference/operate_statements.html">date_is_intersecting()</a></code> and <code><a href="../reference/operate_statements.html">date_is_subset()</a></code>
+<ul><li>They are now element-wise: they compare <code>x[i]</code> with <code>y[i]</code> and recycle as base R does</li>
+<li>Missing values give <code>NA</code>
+</li>
+</ul></li>
+<li>Fixed <code><a href="../reference/defunct.html">is_subset()</a></code> to test that all dates of <code>x</code> are in <code>y</code>, not only one date</li>
+<li>Fixed <code><a href="../reference/defunct.html">is_subset()</a></code> using only the first element of <code>x</code> and <code>y</code>
+</li>
+<li>Added <code><a href="../reference/operate_statements.html">date_is_open()</a></code> to test for an open range, e.g. <code>..2012</code>
+</li>
+<li>Added <code>approx_range</code> to <code><a href="../reference/operate_statements.html">date_is_intersecting()</a></code> and <code><a href="../reference/operate_statements.html">date_is_subset()</a></code>
+<ul><li>
+<code>date_is_intersecting("2001-05-16~", "2001-05-18", approx_range = 3)</code> gives <code>TRUE</code>
+</li>
+</ul></li>
+<li>Added <code>within</code> to <code><a href="../reference/operate_statements.html">date_is_intersecting()</a></code>, a tolerance in days for matching records
+<ul><li>
+<code>date_is_intersecting("2012-01-31", "2012-02-01", within = 1)</code> gives <code>TRUE</code>
+</li>
+</ul></li>
+<li>Added <code><a href="../reference/operate_within.html">date_by_intersecting()</a></code>, the share of day pairs within <code>within</code> days
+<ul><li>It is the match probability of two records under uniform (or, with <code>approx_range</code>, trapezoidal) weights</li>
+<li>1 is a certain match, between 0 and 1 a possible match, and 0 no match</li>
+<li>Days, months, and ranges are computed from their ends: 200,000 pairs take about 4 s</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="plotting-1-2-0">Plotting<a class="anchor" aria-label="anchor" href="#plotting-1-2-0"></a></h3>
+<ul><li>Added <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for <code>mdate</code> to draw the weight of each possible day
+<ul><li>Precise dates are points, and ranges are bars</li>
+<li>Sets and <code>X</code> digits are separate points</li>
+<li>With <code>approx_range</code>, approximate values are trapezoids, as in <code><a href="../reference/resolve_probabilistically.html">vrandom()</a></code>
+</li>
+<li>Uncertain values have a dashed outline</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="data-1-2-0">Data<a class="anchor" aria-label="anchor" href="#data-1-2-0"></a></h3>
+<ul><li>Fixed <code>battles$Date</code>, which was saved before <code>mdate</code> used <code>vctrs</code>
+</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.1" id="messydates-111">messydates 1.1.1<a class="anchor" aria-label="anchor" href="#messydates-111"></a></h2><p class="text-muted">CRAN release: 2026-09-01</p>
 <div class="section level3">
 <h3 id="package-1-1-1">Package<a class="anchor" aria-label="anchor" href="#package-1-1-1"></a></h3>
 <ul><li>Added a reverse dependency job to the PR checks workflow</li>
@@ -95,7 +594,7 @@
 <li>ISO 8601-2 notations that <a href="https://globalgov.github.io/messydates/">messydates</a> does not represent (week dates, ordinal dates, season codes, significant digits, extended years, the <code>P</code>-style duration notation, and repeating intervals) now error naming the format, instead of passing through as strings that nothing downstream could expand, resolve or compare. Durations themselves are unaffected: they are written as date ranges and handled by <code>mduration</code>, and the error for <code>"P1Y2M"</code> points there</li>
 <li>text naming no date at all still becomes <code>NA</code>, but now warns, listing what could not be read</li>
 </ul></li>
-<li>Added <code><a href="../reference/md_problems.html">md_problems()</a></code>, which reports one row per unparseable element of a vector, with the reason for each, for checking a column of dates before coercing it</li>
+<li>Added <code><a href="../reference/defunct.html">md_problems()</a></code>, which reports one row per unparseable element of a vector, with the reason for each, for checking a column of dates before coercing it</li>
 <li>Added <code><a href="../reference/coerce_to.html">as_messydate()</a></code> methods for factors (coerced via their labels, the common case when a column was read in with <code>stringsAsFactors = TRUE</code>) and a default method that names the offending class rather than failing with R’s <code>UseMethod</code> message</li>
 <li>Improved parsing consistency across scalars and vectors
 <ul><li>a month-first date such as <code>"July 4 1976"</code> previously lost its day whenever another value shared the vector with it</li>
@@ -105,7 +604,7 @@
 </ul></li>
 <li>Fixed BCE/CE prose off-by-one error (closed <a href="https://github.com/globalgov/messydates/issues/94" class="external-link">#94</a>, thanks <a href="https://github.com/njbart" class="external-link">@njbart</a>) to convert to ISO 8601-2 astronomical year numbering (proleptic Gregorian, in which a year zero exists and equals 1 BCE):
 <ul><li>A historical <code>N BCE</code> maps to the astronomical year <code>-(N-1)</code>, so <code>"44 BC"</code> becomes <code>-0043</code> and <code>"1 BC"</code> becomes <code>0000</code> (year zero); a signed ISO year such as <code>"-0044"</code> is already astronomical and is left unchanged</li>
-<li>Year zero is preserved on input (previously <code>0000</code> was misread as an unspecified year) and is traversed by <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> and <code><a href="../reference/convert_expand.html">expand()</a></code>, so a sequence spanning the BCE/CE boundary now passes through the whole of year <code>0000</code> rather than jumping from <code>-0001</code> straight to <code>0001</code>
+<li>Year zero is preserved on input (previously <code>0000</code> was misread as an unspecified year) and is traversed by <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> and <code><a href="../reference/defunct.html">expand()</a></code>, so a sequence spanning the BCE/CE boundary now passes through the whole of year <code>0000</code> rather than jumping from <code>-0001</code> straight to <code>0001</code>
 </li>
 <li>Era markers <em>on input</em> are now resolved for each year in an expression separately, rather than by counting how many markers a string contains (they are, as before, always removed in the parsed <code>mdate</code>, which records the era in the sign of the year alone). So an input marker written once at the end of a range or set applies to every bound of it: <code>"..200 BC"</code>, <code>"200..100 BC"</code> and <code>"44, 33 BC"</code> now give <code>..-199</code>, <code>-0199..-0099</code> and <code>{-0043,-0032}</code>, where previously the non-leading bounds silently stayed CE; an input marker written before a date still governs that date, so <code>"{BC2010-10-10,BC2010-10-11}"</code> gives <code>{-2009-10-10,-2009-10-11}</code>; and <code>"200 BC..100 AD"</code> spans the two eras, giving <code>-0199..0100</code>
 </li>
@@ -115,7 +614,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="expandcontract-1-1-0">Expand/Contract<a class="anchor" aria-label="anchor" href="#expandcontract-1-1-0"></a></h3>
-<ul><li>Fixed how <code><a href="../reference/convert_expand.html">expand()</a></code> handles unspecified years
+<ul><li>Fixed how <code><a href="../reference/defunct.html">expand()</a></code> handles unspecified years
 <ul><li>Previously <code>"192X"</code> raised <code>'from' must be a finite number</code> and <code>"18XX"</code> silently returned a single date, even though these are what the prose parser produces for decades and centuries</li>
 <li>Now a bare unspecified year expands to the whole span (<code>"192X"</code> gives every day of the 1920s)</li>
 <li>Now an attached month or day picks out that month or day in each candidate year (<code>"192X-05-04"</code> gives ten dates, not nine years of them)</li>
@@ -124,9 +623,9 @@
 <li>Now a year too vague to enumerate, such as <code>"XXXX"</code>, refused with a message suggesting <code><a href="../reference/resolve_extrema.html">vmin()</a></code>/<code><a href="../reference/resolve_extrema.html">vmax()</a></code>
 </li>
 </ul></li>
-<li>Fixed how <code><a href="../reference/convert_expand.html">expand()</a></code> applies unspecified-component rules to each member of a set separately, fixing over-expansion of sets whose members had an unspecified month: <code>"{2008-XX-31,2009-XX-31}"</code> gave 671 dates and now gives 24</li>
-<li>Fixed <code><a href="../reference/convert_contract.html">contract()</a></code> returning every set in <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> notation, so that a <code>[]</code> set no longer became a <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> set on a round-trip through <code><a href="../reference/convert_expand.html">expand()</a></code>/<code><a href="../reference/convert_contract.html">contract()</a></code> (closes <a href="https://github.com/globalgov/messydates/issues/99" class="external-link">#99</a>)
-<ul><li>Only applies where <code><a href="../reference/convert_contract.html">contract()</a></code> is given an <code>mdate</code>, since a list of dates does not record which kind of set its members came from</li>
+<li>Fixed how <code><a href="../reference/defunct.html">expand()</a></code> applies unspecified-component rules to each member of a set separately, fixing over-expansion of sets whose members had an unspecified month: <code>"{2008-XX-31,2009-XX-31}"</code> gave 671 dates and now gives 24</li>
+<li>Fixed <code><a href="../reference/defunct.html">contract()</a></code> returning every set in <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> notation, so that a <code>[]</code> set no longer became a <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> set on a round-trip through <code><a href="../reference/defunct.html">expand()</a></code>/<code><a href="../reference/defunct.html">contract()</a></code> (closes <a href="https://github.com/globalgov/messydates/issues/99" class="external-link">#99</a>)
+<ul><li>Only applies where <code><a href="../reference/defunct.html">contract()</a></code> is given an <code>mdate</code>, since a list of dates does not record which kind of set its members came from</li>
 <li>Documented what the two set types mean once resolved or operated on, having established that both should continue to expand to the same members (closes <a href="https://github.com/globalgov/messydates/issues/99" class="external-link">#99</a>):
 <ul><li>
 <code><a href="../reference/resolve_tendency.html">?resolve_tendency</a></code> now distinguishes a central tendency that describes where several recorded occurrences sit (<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>) from one that is a point estimate of a single unknown date (<code>[]</code>), as for a range</li>
@@ -155,9 +654,9 @@
 <code>:</code> and <code>_</code> continue to work as range separators; times are detected and protected first, so <code>2009-01-01:2019-01-01</code> is a range while <code>2019-03-01 14:30:00</code> is a time</li>
 <li>Time components can carry the same annotations as dates: approximate (<code>~</code>), uncertain (<code>?</code>), both (<code>%</code>), and unspecified (<code>X</code>), e.g. <code>2019-03-01 ~14:30</code>
 </li>
-<li>A time of day can now be given on its own, with no date part (e.g. <code>as_messydate("2:30pm")</code> -&gt; <code>14:30</code>, <code>as_messydate("around 2pm")</code> -&gt; <code>14:00~</code>); this requires a clear time signal (a colon-clock or am/pm), so a bare <code>2019</code> is still a year, and a bare am/pm hour (<code>2pm</code>) fills to <code>14:00</code>. A leading “at” (<code>"at 2:30pm"</code>, <code>"at around 2pm"</code>) is recognised and dropped. <code><a href="https://lubridate.tidyverse.org/reference/hour.html" class="external-link">hour()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/minute.html" class="external-link">minute()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/second.html" class="external-link">second()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/tz.html" class="external-link">tz()</a></code>, <code><a href="../reference/component_extract.html">precision()</a></code>, <code><a href="../reference/convert_expand.html">expand()</a></code>, and <code><a href="../reference/component_annotate.html">approximate()</a></code>/<code><a href="../reference/component_annotate.html">uncertain()</a></code> all handle date-less times</li>
+<li>A time of day can now be given on its own, with no date part (e.g. <code>as_messydate("2:30pm")</code> -&gt; <code>14:30</code>, <code>as_messydate("around 2pm")</code> -&gt; <code>14:00~</code>); this requires a clear time signal (a colon-clock or am/pm), so a bare <code>2019</code> is still a year, and a bare am/pm hour (<code>2pm</code>) fills to <code>14:00</code>. A leading “at” (<code>"at 2:30pm"</code>, <code>"at around 2pm"</code>) is recognised and dropped. <code><a href="https://lubridate.tidyverse.org/reference/hour.html" class="external-link">hour()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/minute.html" class="external-link">minute()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/second.html" class="external-link">second()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/tz.html" class="external-link">tz()</a></code>, <code><a href="../reference/component_extract.html">precision()</a></code>, <code><a href="../reference/defunct.html">expand()</a></code>, and <code><a href="../reference/defunct.html">approximate()</a></code>/<code><a href="../reference/defunct.html">uncertain()</a></code> all handle date-less times</li>
 </ul></li>
-<li>Renamed <code><a href="../reference/defunct.html">messyduration()</a></code> to <code><a href="../reference/class_mduration.html">make_messyduration()</a></code> for consistency with other <code>make_*()</code> functions, and renamed resulting class from <code>messyduration</code> to <code>mduration</code>
+<li>Renamed <code>messyduration()</code> to <code><a href="../reference/class_mduration.html">make_messyduration()</a></code> for consistency with other <code>make_*()</code> functions, and renamed resulting class from <code>messyduration</code> to <code>mduration</code>
 </li>
 <li>Fixed bug where a messyrange would shift instead of widen upon approximation</li>
 </ul></div>
@@ -194,9 +693,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="annotation-1-0-0">Annotation<a class="anchor" aria-label="anchor" href="#annotation-1-0-0"></a></h3>
-<ul><li>Renamed <code><a href="../reference/defunct.html">as_approximate()</a></code>/<code><a href="../reference/defunct.html">as_uncertain()</a></code> to <code><a href="../reference/component_annotate.html">approximate()</a></code>/<code><a href="../reference/component_annotate.html">uncertain()</a></code> for consistency with <code><a href="../reference/component_annotate.html">on_or_before()</a></code>/<code><a href="../reference/component_annotate.html">on_or_after()</a></code> (these aren’t coercion functions); old names are defunct and warn</li>
-<li>Improved <code><a href="../reference/component_annotate.html">approximate()</a></code>/<code><a href="../reference/component_annotate.html">uncertain()</a></code> to accept “hour”, “minute”, “second”, and “time” components</li>
-<li>Improved <code><a href="../reference/component_annotate.html">approximate()</a></code>/<code><a href="../reference/component_annotate.html">uncertain()</a></code> to combine annotations as <code>%</code> when both are applied to the same component</li>
+<ul><li>Renamed <code><a href="../reference/defunct.html">as_approximate()</a></code>/<code><a href="../reference/defunct.html">as_uncertain()</a></code> to <code><a href="../reference/defunct.html">approximate()</a></code>/<code><a href="../reference/defunct.html">uncertain()</a></code> for consistency with <code><a href="../reference/defunct.html">on_or_before()</a></code>/<code><a href="../reference/defunct.html">on_or_after()</a></code> (these aren’t coercion functions); old names are defunct and warn</li>
+<li>Improved <code><a href="../reference/defunct.html">approximate()</a></code>/<code><a href="../reference/defunct.html">uncertain()</a></code> to accept “hour”, “minute”, “second”, and “time” components</li>
+<li>Improved <code><a href="../reference/defunct.html">approximate()</a></code>/<code><a href="../reference/defunct.html">uncertain()</a></code> to combine annotations as <code>%</code> when both are applied to the same component</li>
 </ul></div>
 <div class="section level3">
 <h3 id="resolution-1-0-0">Resolution<a class="anchor" aria-label="anchor" href="#resolution-1-0-0"></a></h3>
@@ -208,7 +707,7 @@
 <h3 id="operations-1-0-0">Operations<a class="anchor" aria-label="anchor" href="#operations-1-0-0"></a></h3>
 <ul><li>Improved arithmetic (<code>+</code>/<code>-</code>) and <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> to accept sub-day units (“hours”, “minutes”, “seconds”) and operate on times
 <ul><li>
-<code><a href="../reference/defunct.html">messyduration()</a></code> keeps sub-day precision</li>
+<code>messyduration()</code> keeps sub-day precision</li>
 </ul></li>
 <li>Improved how arithmetic treats time of day and shifts the calendar components, so <code>"2012-02-03 14:30" + "1 year"</code> is <code>2013-02-03 14:30</code> (with month-end rollback)</li>
 <li>Fixed bug where adding/subtracting from an open-ended range (<code>"2012-01-01T09:00.." + "2 hours"</code> or <code>"..2012-01-01T09:00" + "1 month"</code>) dropped <code>..</code> marker</li>
@@ -222,7 +721,7 @@
 <div class="section level3">
 <h3 id="extraction-1-0-0">Extraction<a class="anchor" aria-label="anchor" href="#extraction-1-0-0"></a></h3>
 <ul><li>Added <code><a href="https://lubridate.tidyverse.org/reference/hour.html" class="external-link">hour()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/minute.html" class="external-link">minute()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/second.html" class="external-link">second()</a></code>, and <code><a href="https://lubridate.tidyverse.org/reference/tz.html" class="external-link">tz()</a></code> time component extractors</li>
-<li>Improved <code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/day.html" class="external-link">day()</a></code>, and <code><a href="../reference/component_extract.html">precision()</a></code> to be vectorised and no longer call <code><a href="../reference/convert_expand.html">expand()</a></code> more than necessary</li>
+<li>Improved <code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/day.html" class="external-link">day()</a></code>, and <code><a href="../reference/component_extract.html">precision()</a></code> to be vectorised and no longer call <code><a href="../reference/defunct.html">expand()</a></code> more than necessary</li>
 <li>Improved <code><a href="../reference/component_extract.html">precision()</a></code> to extend below the day: 24 to the hour, 1440 to the minute, and 86400 to the second (date-level precision is unchanged)</li>
 <li>
 <code><a href="https://lubridate.tidyverse.org/reference/year.html" class="external-link">year()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/day.html" class="external-link">day()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/hour.html" class="external-link">hour()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/minute.html" class="external-link">minute()</a></code>, <code><a href="https://lubridate.tidyverse.org/reference/second.html" class="external-link">second()</a></code>, and <code><a href="https://lubridate.tidyverse.org/reference/tz.html" class="external-link">tz()</a></code> are now S3 methods on the same-named <a href="https://lubridate.tidyverse.org" class="external-link">lubridate</a> generics rather than plain functions, so the two packages can be loaded together (in either order) without one masking the other: these accessors dispatch to the messy-date logic on an <code>mdate</code> but to <a href="https://lubridate.tidyverse.org" class="external-link">lubridate</a>’s own methods on a <code>Date</code>/<code>POSIXct</code>
@@ -230,8 +729,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="expandcontract-1-0-0">Expand/Contract<a class="anchor" aria-label="anchor" href="#expandcontract-1-0-0"></a></h3>
-<ul><li>Fixed <code><a href="../reference/convert_expand.html">expand()</a></code> error when <code>approx_range</code> was set and the vector contained a reduced-precision value (e.g. a bare year-month) alongside an approximate one</li>
-<li>Improved <code><a href="../reference/convert_expand.html">expand()</a></code> with a <code>by</code> argument (default <code>"day"</code>)
+<ul><li>Fixed <code><a href="../reference/defunct.html">expand()</a></code> error when <code>approx_range</code> was set and the vector contained a reduced-precision value (e.g. a bare year-month) alongside an approximate one</li>
+<li>Improved <code><a href="../reference/defunct.html">expand()</a></code> with a <code>by</code> argument (default <code>"day"</code>)
 <ul><li>Ranges are enumerated at day granularity to avoid combinatorial explosion; set <code>by</code> to <code>"hour"</code>, <code>"min"</code>, or <code>"sec"</code> for finer enumeration</li>
 <li>Precise date-times keep their time</li>
 </ul></li>
@@ -279,7 +778,7 @@
 <ul><li>Renamed <code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric()</a></code> to <code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code> to fix S3 dispatching</li>
 <li>Separated extrema functions into <code><a href="../reference/resolve_extrema.html">min.mdate()</a></code> and <code><a href="../reference/resolve_extrema.html">max.mdate()</a></code> for summaries and <code><a href="../reference/resolve_extrema.html">vmin.mdate()</a></code> and <code><a href="../reference/resolve_extrema.html">vmax.mdate()</a></code> for vector coercion</li>
 <li>Separated tendency functions into <code><a href="../reference/resolve_tendency.html">mean.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">median.mdate()</a></code>, and <code><a href="../reference/resolve_tendency.html">modal.mdate()</a></code> for summaries and <code><a href="../reference/resolve_tendency.html">vmean.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">vmedian.mdate()</a></code>, and <code><a href="../reference/resolve_tendency.html">vmodal.mdate()</a></code> for vector coercion</li>
-<li>Vector coercion previously in <code><a href="../reference/resolve_tendency.html">random.mdate()</a></code> now in <code><a href="../reference/resolve_tendency.html">vrandom.mdate()</a></code>
+<li>Vector coercion previously in <code><a href="../reference/resolve_probabilistically.html">random.mdate()</a></code> now in <code><a href="../reference/resolve_probabilistically.html">vrandom.mdate()</a></code>
 </li>
 <li>Improved how coercion/resolution functions handle BCE dates</li>
 </ul></div>
@@ -317,12 +816,12 @@
 <li>Added <code><a href="../reference/convert_sequence.html">seq.mdate()</a></code> for creating sequences from one or two messydates
 <ul><li>This includes correct sequences for leap years and historical dates including before the common era</li>
 </ul></li>
-<li>Added <code><a href="../reference/operate_statements.html">is_bce()</a></code> for testing whether dates are from before the common era</li>
+<li>Added <code><a href="../reference/defunct.html">is_bce()</a></code> for testing whether dates are from before the common era</li>
 <li>Added <code>stri_squish()</code> helper for trimming white space everywhere</li>
-<li>Improved <code><a href="../reference/class_methods.html">c.mdate()</a></code> so that it will strip class from an <code>mdate</code> object, as expected</li>
-<li>Improved <code><a href="../reference/operate_statements.html">is_uncertain()</a></code> and <code><a href="../reference/operate_statements.html">is_approximate()</a></code> so that they also recognise <code>%</code> annotations</li>
-<li>Improved <code><a href="../reference/resolve_extrema.html">min.mdate()</a></code>, <code><a href="../reference/resolve_extrema.html">max.mdate()</a></code>, and <code><a href="../reference/resolve_tendency.html">modal.mdate()</a></code> to avoid using <code><a href="../reference/convert_expand.html">expand()</a></code> and consequently run much faster</li>
-<li>Improved <code><a href="../reference/resolve_extrema.html">min.mdate()</a></code>, <code><a href="../reference/resolve_extrema.html">max.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">modal.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">mean.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">median.mdate()</a></code>, and <code><a href="../reference/resolve_tendency.html">random.mdate()</a></code> by adding <code>recursive</code> argument for resolving vectors down to a scalar</li>
+<li>Improved <code>c.mdate()</code> so that it will strip class from an <code>mdate</code> object, as expected</li>
+<li>Improved <code><a href="../reference/defunct.html">is_uncertain()</a></code> and <code><a href="../reference/defunct.html">is_approximate()</a></code> so that they also recognise <code>%</code> annotations</li>
+<li>Improved <code><a href="../reference/resolve_extrema.html">min.mdate()</a></code>, <code><a href="../reference/resolve_extrema.html">max.mdate()</a></code>, and <code><a href="../reference/resolve_tendency.html">modal.mdate()</a></code> to avoid using <code><a href="../reference/defunct.html">expand()</a></code> and consequently run much faster</li>
+<li>Improved <code><a href="../reference/resolve_extrema.html">min.mdate()</a></code>, <code><a href="../reference/resolve_extrema.html">max.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">modal.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">mean.mdate()</a></code>, <code><a href="../reference/resolve_tendency.html">median.mdate()</a></code>, and <code><a href="../reference/resolve_probabilistically.html">random.mdate()</a></code> by adding <code>recursive</code> argument for resolving vectors down to a scalar</li>
 <li>Fixed bug in <code>messyduration.mdate()</code> where the minimum of an underspecified later date was used</li>
 <li>Fixed bug in <code><a href="../reference/coerce_to.html">as_messydate()</a></code> where zero padding for early dates was not added correctly</li>
 </ul></div>
@@ -351,7 +850,7 @@
 <li>Added alias function <code><a href="../reference/coerce_to.html">mdate()</a></code> for <code><a href="../reference/coerce_to.html">as_messydate()</a></code>
 </li>
 <li>Renamed set family of functions to work as operators (i.e. <code>%intersect%</code> and <code>%union%</code>)</li>
-<li>Replaced <code><a href="../reference/defunct.html">is_element()</a></code> by <code><a href="../reference/operate_statements.html">is_subset()</a></code> for clarity and consistency</li>
+<li>Replaced <code>is_element()</code> by <code><a href="../reference/defunct.html">is_subset()</a></code> for clarity and consistency</li>
 <li>Closed <a href="https://github.com/globalgov/messydates/issues/80" class="external-link">#80</a> by updating <code>make_messydates()</code> function to also construct ranges of dates</li>
 </ul></div>
 </div>
@@ -359,7 +858,7 @@
 <h2 class="pkg-version" data-toc-text="0.3.5" id="messydates-035">messydates 0.3.5<a class="anchor" aria-label="anchor" href="#messydates-035"></a></h2><p class="text-muted">CRAN release: 2023-01-20</p>
 <div class="section level3">
 <h3 id="functions-0-3-5">Functions<a class="anchor" aria-label="anchor" href="#functions-0-3-5"></a></h3>
-<ul><li>Updated how <code><a href="../reference/convert_contract.html">contract()</a></code> function checks if ‘mdate’ object has been expanded</li>
+<ul><li>Updated how <code><a href="../reference/defunct.html">contract()</a></code> function checks if ‘mdate’ object has been expanded</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -377,8 +876,8 @@
 <ul><li>Fixed bugs with zero padding for ranges of dates</li>
 <li>Fixed bugs with the re-ordering of months and day components for incorrectly specified dates</li>
 </ul></li>
-<li>Closed <a href="https://github.com/globalgov/messydates/issues/69" class="external-link">#69</a> by updating <code><a href="../reference/convert_contract.html">contract()</a></code> function to ‘expand’ dates before ‘contracting’ them</li>
-<li>Updated <code><a href="../reference/convert_expand.html">expand()</a></code> function to handle, and properly convert, date objects that are not ‘mdate’</li>
+<li>Closed <a href="https://github.com/globalgov/messydates/issues/69" class="external-link">#69</a> by updating <code><a href="../reference/defunct.html">contract()</a></code> function to ‘expand’ dates before ‘contracting’ them</li>
+<li>Updated <code><a href="../reference/defunct.html">expand()</a></code> function to handle, and properly convert, date objects that are not ‘mdate’</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -411,7 +910,7 @@
 <div class="section level3">
 <h3 id="functions-0-3-1">Functions<a class="anchor" aria-label="anchor" href="#functions-0-3-1"></a></h3>
 <ul><li>Closed <a href="https://github.com/globalgov/messydates/issues/54" class="external-link">#54</a> by adding new <code>mreport()</code> function to properly report on data containing ‘mdate’ variables</li>
-<li>Updated <code><a href="../reference/convert_expand.html">expand()</a></code> function
+<li>Updated <code><a href="../reference/defunct.html">expand()</a></code> function
 <ul><li>Fixed bug with the expansion of approximate dates</li>
 <li>Removed unnecessary function message</li>
 </ul></li>
@@ -434,9 +933,9 @@
 <li>Closed <a href="https://github.com/globalgov/messydates/issues/48" class="external-link">#48</a> by adding zero padding incomplete date ranges and sets of dates</li>
 <li>Updated <code><a href="../reference/coerce_to.html">as_messydate()</a></code> to also extract dates from text strings</li>
 </ul></li>
-<li>Added <code><a href="../reference/operate_statements.html">is_precise()</a></code> function that provides a logical test for precise dates</li>
+<li>Added <code><a href="../reference/defunct.html">is_precise()</a></code> function that provides a logical test for precise dates</li>
 <li>Updated messy dates expansion
-<ul><li>Updated <code><a href="../reference/convert_expand.html">expand()</a></code> to allow for the expansion of incomplete date ranges and sets of dates</li>
+<ul><li>Updated <code><a href="../reference/defunct.html">expand()</a></code> to allow for the expansion of incomplete date ranges and sets of dates</li>
 <li>Closed <a href="https://github.com/globalgov/messydates/issues/49" class="external-link">#49</a> by updating resolve functions to only expand dates if they are not precise</li>
 </ul></li>
 </ul></div>
@@ -453,9 +952,9 @@
 <ul><li>Added S3 methods for “+” and “-” operators</li>
 <li>Added <code>add()</code> and <code>subtract()</code> helper functions for arithmetic operations</li>
 </ul></li>
-<li>Updated <code><a href="../reference/convert_expand.html">expand()</a></code> function
+<li>Updated <code><a href="../reference/defunct.html">expand()</a></code> function
 <ul><li>Closed <a href="https://github.com/globalgov/messydates/issues/31" class="external-link">#31</a> by updating how approximate dates are expanded to account for leap years</li>
-<li>Closed <a href="https://github.com/globalgov/messydates/issues/34" class="external-link">#34</a> by updating <code><a href="../reference/convert_expand.html">expand()</a></code> to manage negative dates</li>
+<li>Closed <a href="https://github.com/globalgov/messydates/issues/34" class="external-link">#34</a> by updating <code><a href="../reference/defunct.html">expand()</a></code> to manage negative dates</li>
 <li>Added <code>expand_negative_dates()</code> helper function for expanding ranges of negative dates</li>
 </ul></li>
 <li>Updated functions that coerce from <code>messydt</code> objects to <code>Date</code> to manage negative dates
@@ -488,22 +987,22 @@
 <li>Fixed bugs for <code><a href="../reference/class_mdate.html">make_messydate()</a></code>
 </li>
 <li>Added annotation functions and standardized annotation so that it is consistent with ISO2019E standards.
-<ul><li><code><a href="../reference/component_annotate.html">on_or_before()</a></code></li>
-<li><code><a href="../reference/component_annotate.html">on_or_after()</a></code></li>
+<ul><li><code><a href="../reference/defunct.html">on_or_before()</a></code></li>
+<li><code><a href="../reference/defunct.html">on_or_after()</a></code></li>
 <li><code><a href="../reference/defunct.html">as_approximate()</a></code></li>
 <li>
 <code><a href="../reference/defunct.html">as_uncertain()</a></code> (includes discrimination between month uncertainty and day and month uncertainty)</li>
 </ul></li>
 <li>Updated <code><a href="../reference/coerce_to.html">as_messydate()</a></code> by adding zero padding for month, day or year</li>
 <li>Updated <code>resequence()</code> to work consistently with messydate objects</li>
-<li>Updated <code><a href="../reference/convert_expand.html">expand()</a></code> function to expand imprecise, unspecified, approximate, uncertain, and negative dates according to approximate ranges and added tests</li>
+<li>Updated <code><a href="../reference/defunct.html">expand()</a></code> function to expand imprecise, unspecified, approximate, uncertain, and negative dates according to approximate ranges and added tests</li>
 <li>Updated <code><a href="../reference/component_extract.html">precision()</a></code> to return the lengths of expanded dates</li>
-<li>Updated <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code> in resolve family of functions to work with changes to <code><a href="../reference/convert_expand.html">expand()</a></code>
+<li>Updated <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code> in resolve family of functions to work with changes to <code><a href="../reference/defunct.html">expand()</a></code>
 </li>
 <li>Added tests for functions
-<ul><li>Added tests for <code><a href="../reference/convert_expand.html">expand()</a></code>
+<ul><li>Added tests for <code><a href="../reference/defunct.html">expand()</a></code>
 </li>
-<li>Added tests for <code><a href="../reference/convert_contract.html">contract()</a></code>
+<li>Added tests for <code><a href="../reference/defunct.html">contract()</a></code>
 </li>
 <li>Added tests for <code><a href="../reference/component_extract.html">precision()</a></code>
 </li>
@@ -529,7 +1028,7 @@
 <div class="section level3">
 <h3 id="functions-0-1-0">Functions<a class="anchor" aria-label="anchor" href="#functions-0-1-0"></a></h3>
 <ul><li>Updated documentation for <code><a href="../reference/coerce_to.html">as_messydate()</a></code> functions</li>
-<li>Updated documentation for <code><a href="../reference/convert_expand.html">expand()</a></code> function</li>
+<li>Updated documentation for <code><a href="../reference/defunct.html">expand()</a></code> function</li>
 <li>Updated documentation for resolve family of functions</li>
 <li>Updated documentation for coerce from family of functions</li>
 <li>Updated documentation for coerce to family of functions</li>
@@ -571,7 +1070,7 @@
 <li>Added <code>as.POSIXct.messydt()</code> for coercing to POSIXct class</li>
 <li>Added <code>as.POSIXlt.messydt()</code> for coercing to POSIXlt class</li>
 </ul></li>
-<li>Added <code><a href="../reference/convert_expand.html">expand()</a></code> function for expanding ranged and uncertain dates</li>
+<li>Added <code><a href="../reference/defunct.html">expand()</a></code> function for expanding ranged and uncertain dates</li>
 <li>Added functions to resolve expanded dates
 <ul><li>Added <code>min.messydt()</code> to get minimum value from expanded range</li>
 <li>Added <code>max.messydt()</code> to get maximum value from expanded range</li>
@@ -579,7 +1078,7 @@
 <li>Added <code>mean.messydt()</code> to get mean value from expanded range</li>
 <li>Added <code>modal.messydt()</code> to get mode value from expanded range</li>
 </ul></li>
-<li>Added <code><a href="../reference/convert_contract.html">contract()</a></code> function for contracting expanded dates</li>
+<li>Added <code><a href="../reference/defunct.html">contract()</a></code> function for contracting expanded dates</li>
 <li>Added extract functions to get particular date components
 <ul><li>Added <code><a href="https://lubridate.tidyverse.org/reference/year.html" class="external-link">year()</a></code> to extract year from date</li>
 <li>Added <code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code> to extract month from date</li>
@@ -587,22 +1086,22 @@
 </ul></li>
 <li>Added <code><a href="../reference/class_mdate.html">make_messydate()</a></code> function to get messy dates from multiple columns</li>
 <li>Added set functions for operations in sets of messy dates
-<ul><li>Added <code><a href="../reference/defunct.html">md_intersect()</a></code> to find intersection of sets of messy dates</li>
-<li>Added <code><a href="../reference/defunct.html">md_union()</a></code> to find union of sets of messy dates</li>
-<li>Added <code><a href="../reference/defunct.html">md_multiset()</a></code> to join two sets of messy dates</li>
+<ul><li>Added <code>md_intersect()</code> to find intersection of sets of messy dates</li>
+<li>Added <code>md_union()</code> to find union of sets of messy dates</li>
+<li>Added <code>md_multiset()</code> to join two sets of messy dates</li>
 </ul></li>
 <li>Added logical function for various logical tests for messy date objects
 <ul><li>Added <code><a href="../reference/operate_statements.html">is_messydate()</a></code> to test for messydt class</li>
-<li>Added <code><a href="../reference/operate_statements.html">is_intersecting()</a></code> to test if dates intersect</li>
-<li>Added <code><a href="../reference/defunct.html">is_element()</a></code> to test for multiple elements in dates</li>
-<li>Added <code><a href="../reference/operate_statements.html">is_similar()</a></code> to test for similarities in dates</li>
+<li>Added <code><a href="../reference/defunct.html">is_intersecting()</a></code> to test if dates intersect</li>
+<li>Added <code>is_element()</code> to test for multiple elements in dates</li>
+<li>Added <code><a href="../reference/defunct.html">is_similar()</a></code> to test for similarities in dates</li>
 </ul></li>
 <li>Added tests for new functions
 <ul><li>Added tests for messydt class and <code>às_messydate()</code> function</li>
 <li>Added tests for coerce from messy dates functions</li>
 <li>Added tests for coerce to messy dates functions</li>
-<li>Added tests for <code><a href="../reference/convert_contract.html">contract()</a></code> function</li>
-<li>Added tests for <code><a href="../reference/convert_expand.html">expand()</a></code> function</li>
+<li>Added tests for <code><a href="../reference/defunct.html">contract()</a></code> function</li>
+<li>Added tests for <code><a href="../reference/defunct.html">expand()</a></code> function</li>
 <li>Added tests for extract functions</li>
 <li>Added tests for <code><a href="../reference/class_mdate.html">make_messydate()</a></code> function</li>
 <li>Added tests for resolve functions</li>

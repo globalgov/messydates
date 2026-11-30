@@ -5,36 +5,36 @@ represent the main user-facing class-creating functions in the package.
 In addition to the typical date classes in R (`Date`, `POSIXct`, and
 `POSIXlt`), there is also a direct method for converting text or
 character strings to `mdate`. The function can also extract dates and
-times from text, including some historical prose conventions, though
-this is a work-in-progress and currently only works in English.
+times from text, including some historical prose conventions, in English
+or French (see `lang`).
 
 ## Usage
 
 ``` r
-as_messydate(x, resequence = FALSE)
+as_messydate(x, resequence = FALSE, ...)
 
 # S3 method for class 'Date'
-as_messydate(x, resequence = FALSE)
+as_messydate(x, resequence = FALSE, ...)
 
 # S3 method for class 'POSIXct'
-as_messydate(x, resequence = FALSE)
+as_messydate(x, resequence = FALSE, ...)
 
 # S3 method for class 'POSIXlt'
-as_messydate(x, resequence = FALSE)
+as_messydate(x, resequence = FALSE, ...)
 
 # S3 method for class 'character'
-as_messydate(x, resequence = NULL)
+as_messydate(x, resequence = NULL, pivot = NULL, lang = "en", ...)
 
 # S3 method for class 'factor'
-as_messydate(x, resequence = NULL)
+as_messydate(x, resequence = NULL, ...)
 
 # S3 method for class 'numeric'
-as_messydate(x, resequence = NULL)
+as_messydate(x, resequence = NULL, origin = NULL, ...)
 
 # S3 method for class 'list'
-as_messydate(x, resequence = FALSE)
+as_messydate(x, resequence = FALSE, collapse = TRUE, ...)
 
-mdate(x, resequence = FALSE)
+mdate(x, resequence = FALSE, ...)
 ```
 
 ## Arguments
@@ -61,7 +61,55 @@ mdate(x, resequence = FALSE)
   'interactive', it prompts users to select the existing component order
   of ambiguous dates, based on which the date is reordered into
   YYYY-MM-DD format and further completed to YYYY-MM-DD format if they
-  choose to do so.
+  choose to do so. A two-digit year, in any of these orders, does not
+  say which century it belongs to; see `pivot`.
+
+- ...:
+
+  Arguments passed to methods.
+
+- pivot:
+
+  For character input, how to read two-digit years, such as the "29" in
+  "1/1/29" or the "97" in "May-97". By default (`NULL`) the century is
+  left unspecified, so "1/1/29" becomes `"XX29-01-01"`, and no century
+  is invented. Alternatively, a four-digit year that starts a 100-year
+  window: two-digit years are placed in that window. For example,
+  `pivot = 1930` reads "29" as 2029 and "30" as 1930, which is what
+  Excel for Windows does by default, and `pivot = 1969` reproduces R's
+  own `%y` convention.
+
+- lang:
+
+  For character input, the language of any prose in `x`: `"en"` for
+  English (the default) or `"fr"` for French. French prose is rewritten
+  into the English forms described in "Parsing prose" below, so the same
+  conventions are read in both, e.g. `"vers 1910"`, `"le XIXe siècle"`,
+  `"les ides de mars, 44 av. J.-C."`, or
+  `"entre le 13 et le 15 février 1977"`. Dates written only in digits
+  are read the same in every language.
+
+- origin:
+
+  For numeric input, the origin of a serial day count. Spreadsheets
+  store dates as a count of days from an origin, and a file that loses
+  its date formatting carries only these counts. Use `"excel"` for
+  Excel's default (Windows) date system, which counts serial 1 as
+  1900-01-01 and, for compatibility with Lotus 1-2-3, also counts the
+  non-existent 29 February 1900 as serial 60; use `"excel1904"` for the
+  1904 date system of older Excel for Mac; or give any date, such as
+  `"1970-01-01"`, as the day that counts as zero. A fractional part is
+  read as a time of day. By default (`NULL`), whole numbers from -9999
+  to 9999 are read as years, eight-digit numbers that form a valid date
+  are read as YYYYMMDD, and any other number becomes `NA` with a
+  warning, since without an origin it cannot be told apart from a serial
+  count.
+
+- collapse:
+
+  For a list, should a range that covers a whole month or year become
+  that month or year? `TRUE` by default, so that
+  `"2012-06-01..2012-06-30"` becomes `"2012-06"`.
 
 ## Value
 
@@ -93,8 +141,29 @@ round-trip unchanged.
 
 - `as_messydate(numeric)`: Coerce numeric objects to `mdate` class
 
-- `as_messydate(list)`: Coerce list date objects to the most concise
-  representation of `mdate` class
+- `as_messydate(list)`: Coerce a list of dates to the shortest `mdate`.
+  Each element of the list gives one element of the result. This is the
+  inverse of
+  [`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md).
+  An empty element gives the empty set, `"{}"`, and an element that is
+  only `NA` gives `NA`.
+
+## Unspecified components and one-member sets
+
+An unspecified month or day is kept as `XX`: `"1993-01-XX"` says that
+the record has a day that is not known, while `"1993-01"` says only that
+it names the month. A month or day written as `0`, `00`, `??` or `NA` is
+read as `XX`. Both forms have the same possible dates, and the
+resolution functions give the same results for them.
+
+A set with one member keeps its braces: `"{1993-01-01..1993-01-31}"` is
+all the days of January (a spell, such as a monthly count), and
+`"[1993-01-01..1993-01-31]"` is one of them. A bare range, and a range
+in prose ("from the 13th to the 15th of February"), is one of its days.
+
+Functions that write a result from its days, such as `+`, `%intersect%`,
+and `as_messydate()` on a list, write the shortest form, without `XX` or
+braces.
 
 ## Parsing prose
 
@@ -148,6 +217,11 @@ their ISO 8601-2 equivalent before the usual parsing takes place:
   into February of the following year. The EDTF season codes
   (`"2026-22"`) are rejected instead of read, being easily read as a
   mistake for a date.
+
+- French prose, with `lang = "fr"`. The same conventions are read, e.g.
+  `"vers 1910"` becomes `"~1910"`, `"le XIXe siècle"` becomes `"18XX"`,
+  and `"du 13 au 15 février 1977"` becomes `"1977-02-13..1977-02-15"`.
+  Accents may be left out. Spelled-out numbers are read in English only.
 
 - A comma-separated list of dates in prose, e.g.
   `"13th Feb, 1977, Feb 15 1977, 1910"`, is split into separate dates
@@ -211,9 +285,21 @@ as_messydate("{2021-02-01,2021-02-28}")
 as_messydate(c("-2021", "2021 BC", "-2021-02-01"))
 #>  'mdate' chr [1:3] "-2021" "-2020" "-2021-02-01"
 as_messydate(c("210201", "20210201"), resequence = "ymd")
-#>  'mdate' chr [1:2] "0021-02-01" "2021-02-01"
+#>  'mdate' chr [1:2] "XX21-02-01" "2021-02-01"
 as_messydate(c("010221", "01022021"), resequence = "dmy")
-#>  'mdate' chr [1:2] "0021-02-01" "2021-02-01"
+#>  'mdate' chr [1:2] "XX21-02-01" "2021-02-01"
+# two-digit years leave the century unspecified, unless a pivot is given
+as_messydate(c("1/1/29", "May-97"))
+#>  'mdate' chr [1:2] "XX29-01-01" "XX97-05"
+as_messydate(c("1/1/29", "May-97"), pivot = 1930)
+#>  'mdate' chr [1:2] "2029-01-01" "1997-05"
+# serial day counts from spreadsheets need their origin
+as_messydate(c(36892, 45000.5), origin = "excel")
+#>  'mdate' chr [1:2] "2001-01-01" "2023-03-15 12:00:00"
+as_messydate(c(35430, 1462), origin = "excel1904")
+#>  'mdate' chr [1:2] "2001-01-01" "1908-01-02"
+as_messydate(c(2021, 20210201))
+#>  'mdate' chr [1:2] "2021" "2021-02-01"
 # as_messydate(c("01-02-21", "01-02-2021", "01-02-91", "01-02-1991"),
 # resequence = "interactive")
 # ISO 8601-2 times, with the same annotations available on time components
@@ -251,13 +337,20 @@ as_messydate("before 1910")
 #>  'mdate' chr "..1910"
 as_messydate("between the 13th and 15th of Feb, 1977")
 #>  'mdate' chr "1977-02-13..1977-02-15"
+# French prose
+as_messydate(c("vers 1910", "le 15 mars 2019", "les ann\u00e9es 1990"), lang = "fr")
+#>  'mdate' chr [1:3] "~1910" "2019-03-15" "199X"
+as_messydate("les ides de mars, 44 av. J.-C.", lang = "fr")
+#>  'mdate' chr "-0043-03-15"
 as_messydate(list(c("2012-06-01", "2012-06-02", "2012-06-03")))
-#> [[1]]
 #>  'mdate' chr "2012-06-01..2012-06-03"
-#> 
 as_messydate(list(c("2012-06-01", "2012-06-02", "2012-06-03",
 "{2012-06-01, 2012-06-02, 2012-06-03}", "2012-06-01", "2012-06-03")))
-#> [[1]]
 #>  'mdate' chr "{2012-06-01..2012-06-03,2012-06-01..2012-06-03,2012-06-01,2012-06-03}"
-#> 
+# the shortest form of a messy date
+as_messydate(compatible_dates(as_messydate("2012-06-01..2012-06-30")))
+#>  'mdate' chr "2012-06"
+as_messydate(compatible_dates(as_messydate("2012-06-01..2012-06-30")),
+  collapse = FALSE)
+#>  'mdate' chr "2012-06-01..2012-06-30"
 ```

@@ -19,7 +19,7 @@ full sets of possible dates first."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,35 +58,35 @@ full sets of possible dates first.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="va">e1</span> <span class="op">%l%</span> <span class="va">e2</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">`%l%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="va">e1</span> <span class="op">%l%</span> <span class="va">e2</span></span>
+<span><span class="fu">`%l%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">e1</span> <span class="op">%g%</span> <span class="va">e2</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="va">e1</span> <span class="op">%g%</span> <span class="va">e2</span></span>
-<span></span>
-<span><span class="va">e1</span> <span class="op">%ge%</span> <span class="va">e2</span></span>
+<span><span class="fu">`%g%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="va">e1</span> <span class="op">%ge%</span> <span class="va">e2</span></span>
+<span><span class="fu">`%g%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">e1</span> <span class="op">%le%</span> <span class="va">e2</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="va">e1</span> <span class="op">%le%</span> <span class="va">e2</span></span>
-<span></span>
-<span><span class="va">e1</span> <span class="op">%&gt;&lt;%</span> <span class="va">e2</span></span>
+<span><span class="fu">`%ge%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="va">e1</span> <span class="op">%&gt;&lt;%</span> <span class="va">e2</span></span>
+<span><span class="fu">`%ge%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">e1</span> <span class="op">%&gt;=&lt;%</span> <span class="va">e2</span></span>
+<span><span class="fu">`%le%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="va">e1</span> <span class="op">%&gt;=&lt;%</span> <span class="va">e2</span></span></code></pre></div>
+<span><span class="fu">`%le%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">`%&gt;&lt;%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'mdate'</span></span>
+<span><span class="fu">`%&gt;&lt;%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">`%&gt;=&lt;%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'mdate'</span></span>
+<span><span class="fu">`%&gt;=&lt;%`</span><span class="op">(</span><span class="va">e1</span>, <span class="va">e2</span>, <span class="va">...</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -95,6 +95,15 @@ full sets of possible dates first.</p>
 
 <dl><dt id="arg-e-e-">e1, e2<a class="anchor" aria-label="anchor" href="#arg-e-e-"></a></dt>
 <dd><p><code>mdate</code> or other class objects; must be of equal length.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Arguments passed to the methods, such as <code>approx_range</code>.</p></dd>
+
+
+<dt id="arg-approx-range">approx_range<a class="anchor" aria-label="anchor" href="#arg-approx-range"></a></dt>
+<dd><p>The range by which to widen approximate values
+(<code>~</code> or <code>%</code>). By default 0, so that approximate values are not widened.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -110,6 +119,12 @@ set that proportion reads as a probability that the comparison holds,
 under the assumption that each candidate is equally likely, in the same
 way as for a range or an unspecified component. For a <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> set it instead
 reads as the share of the recorded occurrences that satisfy it.</p>
+<p>With <code>approx_range</code> more than 0, an approximate value (<code>~</code> or <code>%</code>) is
+widened as in <code><a href="convert_expand.html">compatible_dates()</a></code>, and each of its days counts by the
+trapezoidal weight that <code><a href="resolve_probabilistically.html">vrandom()</a></code> uses: 1 across the dates that the
+value names, falling to 0 over the dates that <code>approx_range</code> adds.
+An operator takes this argument when it is called as a function:
+<code>`%l%`(x, y, approx_range = 3)</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a></h2>

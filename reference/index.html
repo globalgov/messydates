@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,9 +33,229 @@
     </div>
 
     <div class="section level2">
-      <h2 id="class-construction">Class construction<a class="anchor" aria-label="anchor" href="#class-construction"></a></h2>
+      <h2 id="retain">Retain<a class="anchor" aria-label="anchor" href="#retain"></a></h2>
 
-      <div class="section-desc"><p>These functions construct dates in the <code>mdate</code> class and durations in the <code>mduration</code> class:</p></div>
+      <div class="section-desc"><p>Read imprecise dates into the <code>mdate</code> class, and keep their imprecision.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="make">Make<a class="anchor" aria-label="anchor" href="#make"></a></h3>
+      <div class="section-desc"><p>These functions make messy dates from text, numbers, and other date classes:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="coerce_to.html">as_messydate()</a></code> <code><a href="coerce_to.html">mdate()</a></code>
+
+        </dt>
+        <dd>Coercion from common date classes to <code>mdate</code></dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="check">Check<a class="anchor" aria-label="anchor" href="#check"></a></h3>
+      <div class="section-desc"><p>This function reports which values could not be read, and why:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="parse_problems.html">parse_problems()</a></code>
+
+        </dt>
+        <dd>Diagnose unparseable dates</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="mark">Mark<a class="anchor" aria-label="anchor" href="#mark"></a></h3>
+      <div class="section-desc"><p>These functions add or remove ISO 8601-2 notation, such as approximate, uncertain, unspecified, or open:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="parse_tag.html">tag_approximate()</a></code> <code><a href="parse_tag.html">tag_uncertain()</a></code> <code><a href="parse_tag.html">tag_unspecified()</a></code> <code><a href="parse_tag.html">tag_before()</a></code> <code><a href="parse_tag.html">tag_after()</a></code> <code><a href="parse_tag.html">untag()</a></code>
+
+        </dt>
+        <dd>Tag dates as approximate, uncertain, unspecified, or open</dd>
+      </dl></div><div class="section level2">
+      <h2 id="reason">Reason<a class="anchor" aria-label="anchor" href="#reason"></a></h2>
+
+      <div class="section-desc"><p>Work with the compatible set of each date, without resolving it.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="ask">Ask<a class="anchor" aria-label="anchor" href="#ask"></a></h3>
+      <div class="section-desc"><p>These predicates give <code>TRUE</code> or <code>FALSE</code> for each date (<code>date_is_*()</code>):</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="operate_statements.html">is_messydate()</a></code> <code><a href="operate_statements.html">date_is_intersecting()</a></code> <code><a href="operate_statements.html">date_is_subset()</a></code> <code><a href="operate_statements.html">date_is_similar()</a></code> <code><a href="operate_statements.html">date_is_precise()</a></code> <code><a href="operate_statements.html">date_is_uncertain()</a></code> <code><a href="operate_statements.html">date_is_approximate()</a></code> <code><a href="operate_statements.html">date_is_open()</a></code> <code><a href="operate_statements.html">date_is_bce()</a></code> <code><a href="operate_statements.html">date_is_empty()</a></code>
+
+        </dt>
+        <dd>Logical statements on messy dates</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="measure">Measure<a class="anchor" aria-label="anchor" href="#measure"></a></h3>
+      <div class="section-desc"><p>These functions and operators give a number for each date (<code>date_by_*()</code>):</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="operate_within.html">date_by_intersecting()</a></code>
+
+        </dt>
+        <dd>Proportion of day pairs within a tolerance</dd>
+
+        <dt>
+
+          <code><a href="operate_proportional.html">`%l%`</a></code> <code><a href="operate_proportional.html">`%g%`</a></code> <code><a href="operate_proportional.html">`%ge%`</a></code> <code><a href="operate_proportional.html">`%le%`</a></code> <code><a href="operate_proportional.html">`%&gt;&lt;%`</a></code> <code><a href="operate_proportional.html">`%&gt;=&lt;%`</a></code>
+
+        </dt>
+        <dd>Proportion of messy dates meeting logical test</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="compare-and-combine">Compare and combine<a class="anchor" aria-label="anchor" href="#compare-and-combine"></a></h3>
+      <div class="section-desc"><p>These operators compare, combine, and shift messy dates:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="operate_inequalities.html">`&lt;`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_inequalities.html">`&gt;`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_inequalities.html">`&lt;=`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_inequalities.html">`&gt;=`(<i>&lt;mdate&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Logical operations on messy dates</dd>
+
+        <dt>
+
+          <code><a href="operate_set.html">`%intersect%`</a></code> <code><a href="operate_set.html">`%union%`</a></code>
+
+        </dt>
+        <dd>Set operations for messy dates</dd>
+
+        <dt>
+
+          <code><a href="operate_arithmetic.html">`+`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_arithmetic.html">`-`(<i>&lt;mdate&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Arithmetic operations for messydates</dd>
+
+        <dt>
+
+          <code><a href="convert_sequence.html">seq(<i>&lt;mdate&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Sequence method for messydates</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="describe">Describe<a class="anchor" aria-label="anchor" href="#describe"></a></h3>
+      <div class="section-desc"><p>These functions list, extract, and draw what a messy date can be:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="convert_expand.html">compatible_dates()</a></code>
+
+        </dt>
+        <dd>The compatible dates of messy dates</dd>
+
+        <dt>
+
+          <code><a href="component_extract.html">year(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">month(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">mday(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">hour(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">minute(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">second(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">tz(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">precision()</a></code>
+
+        </dt>
+        <dd>Extracting components from messy dates</dd>
+
+        <dt>
+
+          <code><a href="plot_mdate.html">plot(<i>&lt;mdate&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Plot messy dates</dd>
+      </dl></div><div class="section level2">
+      <h2 id="resolve">Resolve<a class="anchor" aria-label="anchor" href="#resolve"></a></h2>
+
+      <div class="section-desc"><p>Choose one date from each compatible set, by a rule that you state.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="resolve-1">Resolve<a class="anchor" aria-label="anchor" href="#resolve-1"></a></h3>
+      <div class="section-desc"><p>These functions resolve messy dates to their extremes, central tendency, or a random draw:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="resolve_extrema.html">vmin()</a></code> <code><a href="resolve_extrema.html">min(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_extrema.html">range(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_extrema.html">vmax()</a></code> <code><a href="resolve_extrema.html">max(<i>&lt;mdate&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Resolves messy dates into an extrema</dd>
+
+        <dt>
+
+          <code><a href="resolve_tendency.html">median(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_tendency.html">vmedian()</a></code> <code><a href="resolve_tendency.html">mean(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_tendency.html">vmean()</a></code> <code><a href="resolve_tendency.html">modal()</a></code> <code><a href="resolve_tendency.html">vmodal()</a></code>
+
+        </dt>
+        <dd>Resolves messy dates into a central tendency</dd>
+
+        <dt>
+
+          <code><a href="resolve_probabilistically.html">random()</a></code> <code><a href="resolve_probabilistically.html">vrandom()</a></code>
+
+        </dt>
+        <dd>Resolves messy dates by a random draw</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="convert">Convert<a class="anchor" aria-label="anchor" href="#convert"></a></h3>
+      <div class="section-desc"><p>These methods convert messy dates to <code>Date</code>, <code>POSIXct</code>, and <code>POSIXlt</code>, with a resolution rule:</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="coerce_from.html">as.Date(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.POSIXct(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.POSIXlt(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.data.frame(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.double(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as_datetime(<i>&lt;mdate&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Coercion from <code>mdate</code> to common date classes</dd>
+      </dl></div><div class="section level2">
+      <h2 id="class-and-data">Class and data<a class="anchor" aria-label="anchor" href="#class-and-data"></a></h2>
+
+      <div class="section-desc"><p>The <code>mdate</code> and <code>mduration</code> classes, and example data.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="classes">Classes<a class="anchor" aria-label="anchor" href="#classes"></a></h3>
+
 
       <dl></dl></div><div class="section level2">
 
@@ -58,164 +278,14 @@
 
         <dt>
 
-          <code><a href="class_methods.html">`[`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">`[&lt;-`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">`[[`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">`[[&lt;-`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">c(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">rep(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">unique(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="class_methods.html">duplicated(<i>&lt;mdate&gt;</i>)</a></code>
+          <code><a href="class_methods.html">vec_ptype2(<i>&lt;mdate.mdate&gt;</i>)</a></code> <code><a href="class_methods.html">vec_cast(<i>&lt;mdate.mdate&gt;</i>)</a></code>
 
         </dt>
-        <dd>Basic vector methods for <code>mdate</code> objects</dd>
+        <dd>Vector methods for <code>mdate</code> objects</dd>
       </dl></div><div class="section level2">
-      <h2 id="coerce-to">Coerce to<a class="anchor" aria-label="anchor" href="#coerce-to"></a></h2>
 
-      <div class="section-desc"><p>These functions coerce dates from other classes to the <code>mdate</code> class:</p></div>
+      <h3 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a></h3>
 
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="coerce_to.html">as_messydate()</a></code> <code><a href="coerce_to.html">mdate()</a></code>
-
-        </dt>
-        <dd>Coercion from common date classes to <code>mdate</code></dd>
-
-        <dt>
-
-          <code><a href="md_problems.html">md_problems()</a></code>
-
-        </dt>
-        <dd>Diagnose unparseable dates</dd>
-      </dl></div><div class="section level2">
-      <h2 id="coerce-from">Coerce from<a class="anchor" aria-label="anchor" href="#coerce-from"></a></h2>
-
-      <div class="section-desc"><p>These functions coerce dates from the <code>mdate</code> class into a single <code>Date</code>:</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="coerce_from.html">as.Date(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.POSIXct(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.POSIXlt(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.data.frame(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.list(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as.double(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="coerce_from.html">as_datetime(<i>&lt;mdate&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Coercion from <code>mdate</code> to common date classes</dd>
-
-        <dt>
-
-          <code><a href="resolve_extrema.html">vmin()</a></code> <code><a href="resolve_extrema.html">min(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_extrema.html">vmax()</a></code> <code><a href="resolve_extrema.html">max(<i>&lt;mdate&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Resolves messy dates into an extrema</dd>
-
-        <dt>
-
-          <code><a href="resolve_tendency.html">median(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_tendency.html">vmedian()</a></code> <code><a href="resolve_tendency.html">mean(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="resolve_tendency.html">vmean()</a></code> <code><a href="resolve_tendency.html">modal()</a></code> <code><a href="resolve_tendency.html">vmodal()</a></code> <code><a href="resolve_tendency.html">random()</a></code> <code><a href="resolve_tendency.html">vrandom()</a></code>
-
-        </dt>
-        <dd>Resolves messy dates into a central tendency</dd>
-      </dl></div><div class="section level2">
-      <h2 id="manipulation">Manipulation<a class="anchor" aria-label="anchor" href="#manipulation"></a></h2>
-
-      <div class="section-desc"><p>These functions expand or contract objects of <code>mdate</code> class from/into a list:</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="convert_contract.html">contract()</a></code>
-
-        </dt>
-        <dd>Contract lists of dates into messy dates</dd>
-
-        <dt>
-
-          <code><a href="convert_expand.html">expand()</a></code>
-
-        </dt>
-        <dd>Expand messy dates to lists of dates</dd>
-
-        <dt>
-
-          <code><a href="convert_sequence.html">seq(<i>&lt;mdate&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Sequence method for messydates</dd>
-      </dl></div><div class="section level2">
-      <h2 id="components">Components<a class="anchor" aria-label="anchor" href="#components"></a></h2>
-
-      <div class="section-desc"><p>These functions annotate or extract components of dates and times:</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="component_annotate.html">on_or_before()</a></code> <code><a href="component_annotate.html">on_or_after()</a></code> <code><a href="component_annotate.html">approximate()</a></code> <code><a href="component_annotate.html">uncertain()</a></code>
-
-        </dt>
-        <dd>Annotates dates as censored, uncertain, or approximate</dd>
-
-        <dt>
-
-          <code><a href="component_extract.html">year(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">month(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">mday(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">hour(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">minute(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">second(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">tz(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="component_extract.html">precision()</a></code>
-
-        </dt>
-        <dd>Extracting components from messy dates</dd>
-      </dl></div><div class="section level2">
-      <h2 id="operations">Operations<a class="anchor" aria-label="anchor" href="#operations"></a></h2>
-
-      <div class="section-desc"><p>These methods help operate on objects of the <code>mdate</code> class:</p></div>
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="operate_arithmetic.html">`+`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_arithmetic.html">`-`(<i>&lt;mdate&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Arithmetic operations for messydates</dd>
-
-        <dt>
-
-          <code><a href="operate_inequalities.html">`&lt;`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_inequalities.html">`&gt;`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_inequalities.html">`&lt;=`(<i>&lt;mdate&gt;</i>)</a></code> <code><a href="operate_inequalities.html">`&gt;=`(<i>&lt;mdate&gt;</i>)</a></code>
-
-        </dt>
-        <dd>Logical operations on messy dates</dd>
-
-        <dt>
-
-          <code><a href="operate_proportional.html">`%l%`</a></code> <code><a href="operate_proportional.html">`%g%`</a></code> <code><a href="operate_proportional.html">`%ge%`</a></code> <code><a href="operate_proportional.html">`%le%`</a></code> <code><a href="operate_proportional.html">`%&gt;&lt;%`</a></code> <code><a href="operate_proportional.html">`%&gt;=&lt;%`</a></code>
-
-        </dt>
-        <dd>Proportion of messy dates meeting logical test</dd>
-
-        <dt>
-
-          <code><a href="operate_set.html">`%intersect%`</a></code> <code><a href="operate_set.html">`%union%`</a></code>
-
-        </dt>
-        <dd>Set operations for messy dates</dd>
-
-        <dt>
-
-          <code><a href="operate_statements.html">is_messydate()</a></code> <code><a href="operate_statements.html">is_intersecting()</a></code> <code><a href="operate_statements.html">is_subset()</a></code> <code><a href="operate_statements.html">is_similar()</a></code> <code><a href="operate_statements.html">is_precise()</a></code> <code><a href="operate_statements.html">is_uncertain()</a></code> <code><a href="operate_statements.html">is_approximate()</a></code> <code><a href="operate_statements.html">is_bce()</a></code>
-
-        </dt>
-        <dd>Logical statements on messy dates</dd>
-      </dl></div><div class="section level2">
-      <h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a></h2>
-
-      <div class="section-desc"><p>Working with ‘messy’ data:</p></div>
 
       <dl></dl></div><div class="section level2">
 

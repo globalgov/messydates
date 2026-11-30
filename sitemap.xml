@@ -13,21 +13,23 @@
 <url><loc>https://globalgov.github.io/messydates/reference/class_methods.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/coerce_from.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/coerce_to.html</loc></url>
-<url><loc>https://globalgov.github.io/messydates/reference/component_annotate.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/component_extract.html</loc></url>
-<url><loc>https://globalgov.github.io/messydates/reference/convert_contract.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/convert_expand.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/convert_sequence.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/defunct.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/index.html</loc></url>
-<url><loc>https://globalgov.github.io/messydates/reference/md_problems.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/operate_arithmetic.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/operate_inequalities.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/operate_proportional.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/operate_set.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/operate_statements.html</loc></url>
+<url><loc>https://globalgov.github.io/messydates/reference/operate_within.html</loc></url>
+<url><loc>https://globalgov.github.io/messydates/reference/parse_problems.html</loc></url>
+<url><loc>https://globalgov.github.io/messydates/reference/parse_tag.html</loc></url>
+<url><loc>https://globalgov.github.io/messydates/reference/plot_mdate.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/reexports.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/resolve_extrema.html</loc></url>
+<url><loc>https://globalgov.github.io/messydates/reference/resolve_probabilistically.html</loc></url>
 <url><loc>https://globalgov.github.io/messydates/reference/resolve_tendency.html</loc></url>
 </urlset>
 

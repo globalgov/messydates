@@ -60,7 +60,8 @@ format(x, ...)
   'interactive', it prompts users to select the existing component order
   of ambiguous dates, based on which the date is reordered into
   YYYY-MM-DD format and further completed to YYYY-MM-DD format if they
-  choose to do so.
+  choose to do so. A two-digit year, in any of these orders, does not
+  say which century it belongs to; see `pivot`.
 
 ## Value
 

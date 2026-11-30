@@ -12,40 +12,30 @@ return a vector of the same length as the input.
 
 ``` r
 # S3 method for class 'mdate'
-median(..., na.rm = TRUE)
+median(..., na.rm = TRUE, uncertain = "keep", approx_range = 0)
 
 vmedian(..., na.rm = TRUE)
 
 # S3 method for class 'mdate'
-vmedian(..., na.rm = TRUE)
+vmedian(..., na.rm = TRUE, uncertain = "keep", approx_range = 0)
 
 # S3 method for class 'mdate'
-mean(..., trim = 0, na.rm = TRUE)
+mean(..., trim = 0, na.rm = TRUE, uncertain = "keep", approx_range = 0)
 
 vmean(..., na.rm = TRUE)
 
 # S3 method for class 'mdate'
-vmean(..., trim = 0, na.rm = TRUE)
+vmean(..., trim = 0, na.rm = TRUE, uncertain = "keep", approx_range = 0)
 
 modal(..., na.rm = TRUE)
 
 # S3 method for class 'mdate'
-modal(..., na.rm = TRUE)
+modal(..., na.rm = TRUE, uncertain = "keep", approx_range = 0)
 
 vmodal(..., na.rm = TRUE)
 
 # S3 method for class 'mdate'
-vmodal(..., na.rm = TRUE)
-
-random(..., na.rm = TRUE)
-
-# S3 method for class 'mdate'
-random(..., na.rm = TRUE)
-
-vrandom(..., na.rm = TRUE)
-
-# S3 method for class 'mdate'
-vrandom(..., na.rm = TRUE)
+vmodal(..., na.rm = TRUE, uncertain = "keep", approx_range = 0)
 ```
 
 ## Arguments
@@ -56,7 +46,36 @@ vrandom(..., na.rm = TRUE)
 
 - na.rm:
 
-  Should NAs be removed? FALSE by default.
+  Should NAs be removed? FALSE by default. As in base R, with
+  `na.rm = FALSE` one `NA` makes the result of
+  [`min()`](https://rdrr.io/r/base/Extremes.html) or
+  [`max()`](https://rdrr.io/r/base/Extremes.html) `NA`.
+
+- uncertain:
+
+  What to do with uncertain values (`?` or `%`), which the source itself
+  doubts. `"keep"` (the default) resolves them as other values. `"drop"`
+  gives `NA` for them in the element-wise `v*()` functions, and leaves
+  them out of the functions that resolve the whole vector, such as
+  [`min()`](https://rdrr.io/r/base/Extremes.html). For random draws, see
+  `uncertain_p` in
+  [`vrandom()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md).
+
+- approx_range:
+
+  Range to widen approximate values (`~` or `%`) by, in units of the
+  component that each mark covers, as in
+  [`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md).
+  0 (the default) ignores the marks. With a positive value,
+  [`vmin()`](https://globalgov.github.io/messydates/reference/resolve_extrema.md)
+  and
+  [`vmax()`](https://globalgov.github.io/messydates/reference/resolve_extrema.md)
+  give the first and last dates of the widened support, the same dates
+  that
+  [`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md)
+  gives with the same `approx_range`, and that
+  [`vrandom()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md)
+  can draw.
 
 - trim:
 
@@ -64,10 +83,17 @@ vrandom(..., na.rm = TRUE)
   x before the mean is computed. Values of trim outside that range are
   taken as the nearest endpoint.
 
+## Value
+
+An `mdate` of precise dates or date-times. The `v*()` functions give one
+value for each element of `x`, with `NA` for a missing value and for the
+empty set, [`{}`](https://rdrr.io/r/base/Paren.html). The other
+functions give one value for the whole vector.
+
 ## Details
 
 All of these functions work by calling
-[`expand()`](https://globalgov.github.io/messydates/reference/convert_expand.md)
+[`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md)
 to enumerate the dates or date-times consistent with each messy value,
 then summarising that expanded set. For
 [`median()`](https://rdrr.io/r/stats/median.html) and
@@ -84,15 +110,28 @@ describes where those occurrences sit. For a `[]` ("one member of") set,
 which records that something happened on exactly one of those dates but
 not which, the central tendency is a point estimate of that single
 unknown date, as it is for a range or an unspecified component.
-`vrandom()` draws a member uniformly in either case, which for a `[]`
-set is a draw from the candidates themselves.
 
-Averaging across the BCE/CE boundary, or between two BCE dates, is not
-currently supported: [`median()`](https://rdrr.io/r/stats/median.html)
-falls back to the earlier of the two middle values in that case, and
-[`mean()`](https://rdrr.io/r/base/mean.html)/`vmean()` may be unreliable
-for solely negative-year inputs (a documented limitation, not a
-supported feature).
+[`median()`](https://rdrr.io/r/stats/median.html) and `vmedian()` do not
+average two middle values across the BCE/CE boundary or between two BCE
+dates: they give the earlier of the two.
+[`mean()`](https://rdrr.io/r/base/mean.html) and `vmean()` average dates
+before the common era by day, and drop the time of day where a date
+before the common era is present.
+
+## Approximate values
+
+With `approx_range` above 0, an approximate value (`~` or `%`) widens by
+`approx_range` as in
+[`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md),
+and its dates get the trapezoidal weights that
+[`vrandom()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md)
+draws from: a weight of 1 across the dates that the value names, falling
+linearly to 0 over the widening.
+[`mean()`](https://rdrr.io/r/base/mean.html), `vmean()`,
+[`median()`](https://rdrr.io/r/stats/median.html) and `vmedian()` then
+give the weighted mean and median. The dates with the highest weight are
+always those that the value names, so `modal()` and `vmodal()` give the
+same result with any `approx_range`.
 
 ## Examples
 
@@ -105,27 +144,19 @@ d
 # the time of day is honoured when averaging precise date-times
 r <- as_messydate(c("2012-06-01 09:00", "2012-06-01 17:00"))
 median(r)
-#> [1] "2012-06-01 13:00:00"
+#>  'mdate' chr "2012-06-01 13:00:00"
 mean(r)
-#> [1] "2012-06-01 13:00:00"
+#>  'mdate' chr "2012-06-01 13:00:00"
 median(d)
-#> [1] "2001-05-20"
+#>  'mdate' chr "2001-05-20"
 vmedian(d)
-#> [1] "2008-03-25"  "2012-02-27"  "2001-01-16"  "2001-07-02"  "2001-01-17" 
-#> [6] "2001-01-17"  "2001-01-16"  "2008-07-15"  "-0050-01-01"
+#>  'mdate' chr [1:9] "2008-03-25" "2012-02-27" "2001-01-16" "2001-07-02" ...
 mean(d)
-#> [1] "1997-07-15"
+#>  'mdate' chr "1997-04-30"
 vmean(d)
-#> [1] "2008-03-25" "2012-02-27" "2001-01-16" "2001-07-02" "2001-01-17"
-#> [6] "2001-01-17" "2001-01-16" "2008-07-15" "50-01-01"  
+#>  'mdate' chr [1:9] "2008-03-25" "2012-02-27" "2001-01-16" "2001-07-02" ...
 modal(d)
-#> [1] "2001-01-01"
+#>  'mdate' chr "2001-01-01"
 vmodal(d)
-#> [1] "2008-03-25"  "2012-02-27"  "2001-01-01"  "2001-01-01"  "2001-01-01" 
-#> [6] "2001-01-01"  "2001-01-01"  "2008-01-31"  "-0050-01-01"
-random(d)
-#> [1] "2001-01-09"
-vrandom(d)
-#> [1] "2008-03-25"  "2012-02-27"  "2001-01-05"  "2001-12-24"  "2001-01-31" 
-#> [6] "2001-02-02"  "2001-01-06"  "2008-09-30"  "-0050-01-01"
+#>  'mdate' chr [1:9] "2008-03-25" "2012-02-27" "2001-01-01" "2001-01-01" ...
 ```

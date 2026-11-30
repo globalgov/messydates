@@ -1,71 +1,45 @@
-# Basic vector methods for `mdate` objects
+# Vector methods for `mdate` objects
 
-These methods let `mdate` vectors behave like ordinary character vectors
-for subsetting, replacement, concatenation, repetition, and
-deduplication, while ensuring the result remains a validated `mdate`
-object.
+`mdate` and `mduration` objects are built on the
+[vctrs](https://vctrs.r-lib.org) package. They therefore subset,
+replace, concatenate, repeat, and deduplicate like ordinary vectors, and
+keep their class in `data.frame`s, tibbles, and `dplyr` or `tidyr`
+pipelines (e.g. `bind_rows()`, `unnest()`).
+
+Character strings, `Date`, and `POSIXct` values combine with `mdate`
+objects and are converted to `mdate`. A replacement value that cannot be
+read as a date raises an error, instead of a silent `NA`. An `mdate`
+converts to a character vector without loss, but conversion to an exact
+class, such as `Date`, needs an explicit resolution, see
+[`as.Date()`](https://rdrr.io/r/base/as.Date.html).
 
 ## Usage
 
 ``` r
-# S3 method for class 'mdate'
-x[..., drop = TRUE]
+# S3 method for class 'mdate.mdate'
+vec_ptype2(x, y, ...)
 
-# S3 method for class 'mdate'
-x[i, ...] <- value
-
-# S3 method for class 'mdate'
-x[[...]]
-
-# S3 method for class 'mdate'
-x[[i, ...]] <- value
-
-# S3 method for class 'mdate'
-c(...)
-
-# S3 method for class 'mdate'
-rep(x, ...)
-
-# S3 method for class 'mdate'
-unique(x, incomparables = FALSE, ...)
-
-# S3 method for class 'mdate'
-duplicated(x, incomparables = FALSE, ...)
+# S3 method for class 'mdate.mdate'
+vec_cast(x, to, ...)
 ```
 
 ## Arguments
 
-- x:
+- x, y:
 
-  An `mdate` object.
+  Vectors to combine or convert.
 
-- drop:
+- ...:
 
-  Included for consistency with the default `[` method; has no effect
-  since `mdate` objects are always vectors.
+  Passed on to other methods.
 
-- i, ...:
+- to:
 
-  Index or indices, as for the default methods; for
-  [`c()`](https://rdrr.io/r/base/c.html), one or more objects to
-  concatenate (coerced to `mdate` first).
-
-- value:
-
-  A replacement value, coerced to `mdate` and validated before
-  assignment.
-
-- incomparables:
-
-  Values that cannot be compared, as for the default methods; `FALSE` by
-  default.
+  The type to convert to.
 
 ## Value
 
-An `mdate` object, except for
-[`duplicated()`](https://rdrr.io/r/base/duplicated.html), which returns
-a logical vector, and [`c()`](https://rdrr.io/r/base/c.html), which
-returns the (unclassed) result when called on a single object.
+An `mdate` object, except where the method converts to another type.
 
 ## Details
 
@@ -84,8 +58,15 @@ d[2]
 d[2] <- "2012-02-02"
 c(d, as_messydate("2012-04-01"))
 #>  'mdate' chr [1:4] "2012-01-01" "2012-02-02" "2012-03-01" "2012-04-01"
+c(d, as.Date("2012-05-01"))
+#>  'mdate' chr [1:4] "2012-01-01" "2012-02-02" "2012-03-01" "2012-05-01"
 rep(d, 2)
 #>  'mdate' chr [1:6] "2012-01-01" "2012-02-02" "2012-03-01" "2012-01-01" ...
 unique(as_messydate(c("2012-01-01", "2012-01-01", "2012-02-01")))
 #>  'mdate' chr [1:2] "2012-01-01" "2012-02-01"
+data.frame(event = c("a", "b", "c"), date = d)
+#>   event       date
+#> 1     a 2012-01-01
+#> 2     b 2012-02-02
+#> 3     c 2012-03-01
 ```

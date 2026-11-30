@@ -11,7 +11,7 @@ ranges of dates, negative dates, and date sets."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,14 +79,16 @@ days.</p></li>
 (preserving the day of month and any time of day), rolling back to
 the last valid day where necessary, e.g. adding a month to
 <code>"2012-01-31"</code> gives <code>"2012-02-29"</code> (2012 being a leap year), not an
-invalid <code>"2012-02-31"</code>.</p></li>
+invalid <code>"2012-02-31"</code>. Each run of days moves by its first and last
+day, and a run that covers whole months stays whole months, so
+<code>"2012-02"</code> plus one month gives <code>"2012-03"</code>.</p></li>
 <li><p>Sub-day units, or any unit at all when <code>e1</code> carries a time of
 day, shift the instant in seconds via <code>POSIXct</code>, promoting a
 date-only <code>e1</code> to a time if the shift is sub-day.</p></li>
 </ul><p>When <code>e2</code> is itself an <code>mdate</code>, <code>+</code>/<code>-</code> instead treat both sides as
 sets of dates: <code>+</code> returns their union (as a multiset, in the most
 succinct <code>mdate</code> notation; see also <code><a href="operate_set.html">?operate_set</a></code> for <code>%union%</code>, which
-returns a plain vector of the member dates instead), and <code>-</code> removes
+works element by element instead), and <code>-</code> removes
 the dates in <code>e2</code> from <code>e1</code>.</p>
     </div>
 
@@ -97,37 +99,35 @@ the dates in <code>e2</code> from <code>e1</code>.</p>
 <span class="r-in"><span><span class="st">"2001-01-01..2001-02-02"</span>, <span class="st">"{2001-01-01,2001-02-02}"</span>,</span></span>
 <span class="r-in"><span><span class="st">"2008-XX-31"</span>, <span class="st">"..2002-02-03"</span>, <span class="st">"2001-01-03.."</span>, <span class="st">"28 BC"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>date <span class="op">=</span> <span class="va">d</span>, add <span class="op">=</span> <span class="va">d</span> <span class="op">+</span> <span class="fl">1</span>, subtract <span class="op">=</span> <span class="va">d</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                       date                     add                subtract</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1               2008-03-25              2008-03-26              2008-03-24</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2              -2012-02-27             -2012-02-26             -2012-02-28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                 2001-01?  2001-01-02..2001-02-01  2000-12-31..2001-01-30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                    ~2001  2001-01-02..2002-01-01  2000-12-31..2001-12-30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   2001-01-01..2001-02-02  2001-01-02..2001-02-03  2000-12-31..2001-02-01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  {2001-01-01,2001-02-02} {2001-01-02,2001-02-03} {2000-12-31,2001-02-01}</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7               2008-XX-31              2008-02-01              2008-XX-30</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8             ..2002-02-03            ..2002-02-04            ..2002-02-02</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9             2001-01-03..            2001-01-04..            2001-01-02..</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                   -0027  -0026-12-31..-27-12-30  -0027-01-02..-28-01-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                       date                      add                 subtract</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               2008-03-25               2008-03-26               2008-03-24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              -2012-02-27              -2012-02-28              -2012-02-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                 2001-01?   2001-01-02..2001-02-01   2000-12-31..2001-01-30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                    ~2001   2001-01-02..2002-01-01   2000-12-31..2001-12-30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   2001-01-01..2001-02-02   2001-01-02..2001-02-03   2000-12-31..2001-02-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  {2001-01-01,2001-02-02}  {2001-01-02,2001-02-03}  {2000-12-31,2001-02-01}</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7               2008-XX-31               2008-02-01               2008-XX-30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8             ..2002-02-03             ..2002-02-04             ..2002-02-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9             2001-01-03..             2001-01-04..             2001-01-02..</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                   -0027 -0027-01-02..-0026-01-01 -0028-12-31..-0027-12-30</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>date <span class="op">=</span> <span class="va">d</span>, add <span class="op">=</span> <span class="va">d</span> <span class="op">+</span> <span class="st">"1 year"</span>, subtract <span class="op">=</span> <span class="va">d</span> <span class="op">-</span> <span class="st">"1 year"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       date                     add                subtract</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1               2008-03-25              2009-03-25              2007-03-26</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2              -2012-02-27             -2011-02-27             -2013-02-26</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                 2001-01?                 2002-01  2000-01-02..2000-02-01</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4                    ~2001                    2002  2000-01-02..2000-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5   2001-01-01..2001-02-02  2002-01-01..2002-02-02  2000-01-02..2000-02-03</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  {2001-01-01,2001-02-02} {2002-01-01,2002-02-02} {2000-01-02,2000-02-03}</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7               2008-XX-31              2009-XX-30              2007-XX-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               2008-03-25              2009-03-25              2007-03-25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              -2012-02-27             -2011-02-27             -2013-02-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                 2001-01?                 2002-01                 2000-01</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                    ~2001                    2002                    2000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   2001-01-01..2001-02-02  2002-01-01..2002-02-02  2000-01-01..2000-02-02</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  {2001-01-01,2001-02-02} {2002-01-01,2002-02-02} {2000-01-01,2000-02-02}</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7               2008-XX-31              2009-XX-31              2007-XX-31</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 8             ..2002-02-03            ..2003-02-03            ..2001-02-03</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9             2001-01-03..            2002-01-03..            2000-01-04..</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                   -0027  -0026-01-01..-26-12-31  -0028-01-01..-28-12-30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9             2001-01-03..            2002-01-03..            2000-01-03..</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                   -0027                   -0026                   -0028</span>
 <span class="r-in"><span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-01-01"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-01-02..2001-01-04"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "2001-01-01..2001-01-04"</span>
 <span class="r-in"><span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-01-01"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-01-03"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "{2001-01-01,2001-01-03}"</span>
 <span class="r-in"><span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-01-01..2001-01-04"</span><span class="op">)</span> <span class="op">-</span> <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-01-02"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "{2001-01-01,2001-01-03..2001-01-04}"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co">#as_messydate("2001-01-01") - as_messydate("2001-01-03")</span></span></span>
 <span class="r-in"><span><span class="co"># calendar (month/year) arithmetic keeps the day of month and time of day</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-31 09:00"</span><span class="op">)</span> <span class="op">+</span> <span class="st">"1 month"</span></span></span>

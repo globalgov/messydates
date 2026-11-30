@@ -21,7 +21,7 @@ This can be useful for various descriptive or inferential projects."></head><bod
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,18 +64,21 @@ This can be useful for various descriptive or inferential projects.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">vmin</span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu">vmin</span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">vmin</span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, uncertain <span class="op">=</span> <span class="st">"keep"</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, uncertain <span class="op">=</span> <span class="st">"keep"</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># S3 method for class 'mdate'</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, uncertain <span class="op">=</span> <span class="st">"keep"</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">vmax</span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu">vmax</span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">vmax</span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, uncertain <span class="op">=</span> <span class="st">"keep"</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">...</span>, na.rm <span class="op">=</span> <span class="cn">FALSE</span>, uncertain <span class="op">=</span> <span class="st">"keep"</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -87,22 +90,66 @@ This can be useful for various descriptive or inferential projects.</p>
 
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
-<dd><p>Should NAs be removed? FALSE by default.</p></dd>
+<dd><p>Should NAs be removed? FALSE by default.
+As in base R, with <code>na.rm = FALSE</code> one <code>NA</code> makes the result of
+<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> or <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> <code>NA</code>.</p></dd>
+
+
+<dt id="arg-uncertain">uncertain<a class="anchor" aria-label="anchor" href="#arg-uncertain"></a></dt>
+<dd><p>What to do with uncertain values (<code>?</code> or <code>%</code>), which the
+source itself doubts.
+<code>"keep"</code> (the default) resolves them as other values.
+<code>"drop"</code> gives <code>NA</code> for them in the element-wise <code>v*()</code> functions,
+and leaves them out of the functions that resolve the whole vector,
+such as <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>.
+For random draws, see <code>uncertain_p</code> in <code><a href="resolve_probabilistically.html">vrandom()</a></code>.</p></dd>
+
+
+<dt id="arg-approx-range">approx_range<a class="anchor" aria-label="anchor" href="#arg-approx-range"></a></dt>
+<dd><p>Range to widen approximate values (<code>~</code> or <code>%</code>) by,
+in units of the component that each mark covers, as in
+<code><a href="convert_expand.html">compatible_dates()</a></code>. 0 (the default) ignores the marks.
+With a positive value, <code>vmin()</code> and <code>vmax()</code> give the first and last
+dates of the widened support, the same dates that <code><a href="convert_expand.html">compatible_dates()</a></code>
+gives with the same <code>approx_range</code>, and that <code><a href="resolve_probabilistically.html">vrandom()</a></code> can draw.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A single scalar or vector of dates</p>
+    <p>An <code>mdate</code> of precise dates or date-times.
+The <code>v*()</code> functions give one value for each element of <code>x</code>,
+with <code>NA</code> for a missing value and for the empty set, <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>.
+The other functions give one value for the whole vector.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code>vmin()</code>/<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code>vmax()</code>/<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> work directly on the annotated
 string (dropping <code>~</code>/<code>?</code>/<code>%</code> and, for <code>vmax()</code>/<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, filling in
-unspecified <code>X</code> components) rather than via <code><a href="convert_expand.html">expand()</a></code>, which makes
+unspecified <code>X</code> components) rather than via <code><a href="convert_expand.html">compatible_dates()</a></code>, which makes
 them considerably faster than resolving through the full expanded set.
 <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> further resolve a vector to a single, overall
 extremum (matching the usual behaviour of these generics), while
 <code>vmin()</code> and <code>vmax()</code> resolve each element separately.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="what-min-and-max-mean-for-messy-dates">What min() and max() mean for messy dates<a class="anchor" aria-label="anchor" href="#what-min-and-max-mean-for-messy-dates"></a></h2>
+
+
+<p>For a number, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> give the smallest or largest value in
+a vector. For an <code>mdate</code>, they are resolution functions: <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> gives
+the earliest date that any element of the vector can be, and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>
+gives the latest. The result is a precise date, and it need not be an
+element of the vector:
+<code>min(as_messydate(c("2012", "2011-06")))</code> gives <code>"2011-06-01"</code>, the
+first day of the earliest element, not the element <code>"2011-06"</code>.
+<code><a href="https://rdrr.io/r/base/range.html" class="external-link">range()</a></code> gives <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> together.</p>
+<p>This differs from ordering. <code><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort()</a></code> and <code><a href="https://rdrr.io/r/base/order.html" class="external-link">order()</a></code> order the elements
+themselves, and <code>&lt;</code> gives <code>NA</code> when two elements overlap, because it
+cannot say which comes first. <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> do not compare the
+elements; they resolve the union of their possible dates.
+The package keeps the base names, and does not use prefixed names, because
+the meaning agrees with the base generics: each reduces a vector to one
+value of its class.</p>
 <p>Dates that carry a time of day are already precise and so pass through
 these functions unchanged, keeping their time; a time of day plays no
 further role in choosing the minimum or maximum.</p>
@@ -118,10 +165,15 @@ further role in choosing the minimum or maximum.</p>
 <span class="r-in"><span><span class="co"># a precise date-time is returned unchanged</span></span></span>
 <span class="r-in"><span><span class="fu">vmin</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-01 14:30:00"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "2012-01-01 14:30:00"</span>
+<span class="r-in"><span><span class="co"># an approximate date widens by approx_range</span></span></span>
+<span class="r-in"><span><span class="fu">vmin</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2001-05-16~"</span><span class="op">)</span>, approx_range <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "2001-05-13"</span>
 <span class="r-in"><span><span class="fu">vmin</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr [1:9] "2008-03-25" "2012-02-27" "2001-01-01" "2001-01-01" ...</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "-0050-01-01"</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr [1:2] "-0050-01-01" "2012-02-27"</span>
 <span class="r-in"><span><span class="fu">vmax</span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr [1:9] "2008-03-25" "2012-02-27" "2001-01-31" "2001-12-31" ...</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span></span></span>

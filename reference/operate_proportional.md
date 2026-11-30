@@ -12,35 +12,35 @@ first.
 ## Usage
 
 ``` r
-e1 %l% e2
+`%l%`(e1, e2, ...)
 
 # S3 method for class 'mdate'
-e1 %l% e2
+`%l%`(e1, e2, ..., approx_range = 0)
 
-e1 %g% e2
-
-# S3 method for class 'mdate'
-e1 %g% e2
-
-e1 %ge% e2
+`%g%`(e1, e2, ...)
 
 # S3 method for class 'mdate'
-e1 %ge% e2
+`%g%`(e1, e2, ..., approx_range = 0)
 
-e1 %le% e2
-
-# S3 method for class 'mdate'
-e1 %le% e2
-
-e1 %><% e2
+`%ge%`(e1, e2, ...)
 
 # S3 method for class 'mdate'
-e1 %><% e2
+`%ge%`(e1, e2, ..., approx_range = 0)
 
-e1 %>=<% e2
+`%le%`(e1, e2, ...)
 
 # S3 method for class 'mdate'
-e1 %>=<% e2
+`%le%`(e1, e2, ..., approx_range = 0)
+
+`%><%`(e1, e2, ...)
+
+# S3 method for class 'mdate'
+`%><%`(e1, e2, ..., approx_range = 0)
+
+`%>=<%`(e1, e2, ...)
+
+# S3 method for class 'mdate'
+`%>=<%`(e1, e2, ..., approx_range = 0)
 ```
 
 ## Arguments
@@ -48,6 +48,15 @@ e1 %>=<% e2
 - e1, e2:
 
   `mdate` or other class objects; must be of equal length.
+
+- ...:
+
+  Arguments passed to the methods, such as `approx_range`.
+
+- approx_range:
+
+  The range by which to widen approximate values (`~` or `%`). By
+  default 0, so that approximate values are not widened.
 
 ## Value
 
@@ -64,6 +73,15 @@ assumption that each candidate is equally likely, in the same way as for
 a range or an unspecified component. For a
 [`{}`](https://rdrr.io/r/base/Paren.html) set it instead reads as the
 share of the recorded occurrences that satisfy it.
+
+With `approx_range` more than 0, an approximate value (`~` or `%`) is
+widened as in
+[`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md),
+and each of its days counts by the trapezoidal weight that
+[`vrandom()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md)
+uses: 1 across the dates that the value names, falling to 0 over the
+dates that `approx_range` adds. An operator takes this argument when it
+is called as a function: `` `%l%`(x, y, approx_range = 3) ``.
 
 ## Functions
 

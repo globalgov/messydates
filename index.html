@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -356,7 +356,7 @@
 </h2>
 <p>The first way that <a href="https://globalgov.github.io/messydates/">messydates</a> assists researchers that use dates in <code>mdate</code> class is to provide methods for converting back into common date classes such as <code>Date</code>, <code>POSIXct</code>, and <code>POSIXlt</code>. It is thus fully compatible with packages such as <a href="https://lubridate.tidyverse.org" class="external-link">lubridate</a> and <code>{anydate}</code>.</p>
 <p>As messy date annotations can indicate multiple possible dates, <a href="https://globalgov.github.io/messydates/">messydates</a> allows e.g. ranges or sets of dates to be unpacked or expanded into all compatible dates.</p>
-<p>Since most methods of analysis or modelling expect single date observations, we offer ways to resolve this multiplicity when coercing <code>mdate</code>-class objects into other date formats. For example, researcher might explicitly choose to favour the <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, or even a <code><a href="reference/resolve_tendency.html">random()</a></code> date. This greatly facilitates research transparency by demanding a conscious choice from researchers, as well as supporting robustness checks by enabling description or inference across dates compatible with the messy annotated date.</p>
+<p>Since most methods of analysis or modelling expect single date observations, we offer ways to resolve this multiplicity when coercing <code>mdate</code>-class objects into other date formats. For example, researcher might explicitly choose to favour the <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, or even a <code><a href="reference/resolve_probabilistically.html">random()</a></code> date. This greatly facilitates research transparency by demanding a conscious choice from researchers, as well as supporting robustness checks by enabling description or inference across dates compatible with the messy annotated date.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">md</span> <span class="op">&lt;-</span> <span class="va">pkg_comparison</span><span class="op">$</span><span class="va">messydates</span></span>
 <span><span class="va">resolve_mdate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -501,6 +501,16 @@
 <span><span class="co">#&gt; [4] "2019-03-01 12:00:00"</span></span></code></pre></div>
 <p>Because <code>:</code> also serves as a range separator, times are detected first, so <code>2009-01-01:2019-01-01</code> is still read as a range. Sub-day arithmetic, sequences, and coercion to and from <code>POSIXct</code>/<code>POSIXlt</code> all preserve the time of day.</p>
 </div>
+<div class="section level3">
+<h3 id="dates-from-spreadsheets">Dates from spreadsheets<a class="anchor" aria-label="anchor" href="#dates-from-spreadsheets"></a>
+</h3>
+<p>Spreadsheets cause two problems for dates. First, Excel stores a date as a serial number of days from an origin. The origin is 1899-12-30 for Excel on Windows and 1904-01-01 for older Excel on Mac. When a file loses its date format, the dates arrive in R as plain numbers. <code><a href="reference/coerce_to.html">as_messydate()</a></code> does not know the origin, so convert the numbers to <code>Date</code> first:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">serials</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">36892</span>, <span class="fl">41000</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="va">serials</span>, origin <span class="op">=</span> <span class="st">"1899-12-30"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  'mdate' chr [1:2] "2001-01-01" "2012-04-01"</span></span></code></pre></div>
+<p>Second, Excel converts partial dates to full dates when you type them. An entry of “May 1997” becomes 1997-05-01, and the information that only the month is known is lost. To keep the imprecision, store dates in a text column, or enter them in ISO 8601-2 notation, such as <code>1997-05</code> or <code>1997-05-XX</code>. See also <a href="https://www.r-bloggers.com/2024/02/taming-excel-dates-in-r-from-numbers-to-meaningful-dates/" class="external-link">Taming Excel dates in R</a>.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="cheat-sheet">Cheat Sheet<a class="anchor" aria-label="anchor" href="#cheat-sheet"></a>
@@ -512,10 +522,10 @@
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <p>The easiest way to install <a href="https://globalgov.github.io/messydates/">messydates</a> is directly from CRAN:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"messydates"</span><span class="op">)</span></span></code></pre></div>
 <p>However, you may also install the development version from <a href="https://github.com/" class="external-link">GitHub</a>.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"globalgov/messydates"</span><span class="op">)</span></span></code></pre></div>
 </div>

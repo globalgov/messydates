@@ -1,15 +1,29 @@
 # Set operations for messy dates
 
-Performs intersection (`%intersect%`) and union (`%union%`) on the dates
-or date-times implied by messy date class objects, treating each as the
-(day-granularity) set of dates it expands to. Both return a plain
-character vector of the individual member dates.
+`%intersect%` and `%union%` combine two messy dates element by element.
+Each element is taken as the set of days that it can be (see
+[`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md)),
+and the result is an `mdate` in the shortest notation for the days in
+the intersection or the union. For example, the intersection of
+`"2012-01-01..2012-01-05"` and `"2012-01-03..2012-01-08"` is
+`"2012-01-03..2012-01-05"`.
 
-For a union that instead returns an `mdate` object in its most succinct
-(contracted) notation, e.g. a range rather than a list of every day
-within it, use `+` (see
-[`?operate_arithmetic`](https://globalgov.github.io/messydates/reference/operate_arithmetic.md))
-instead.
+- The two vectors are recycled to a common length, as for the
+  `date_is_*()` predicates.
+
+- An intersection with no days gives the empty set,
+  [`{}`](https://rdrr.io/r/base/Paren.html).
+
+- A missing value on either side gives `NA`.
+
+- If either element is uncertain (`?`) or approximate (`~`), the result
+  carries the same mark on the whole date, because the result is no more
+  certain than its inputs.
+
+- Days that are not consecutive give a set,
+  [`{}`](https://rdrr.io/r/base/Paren.html). A `[]` set ("one member
+  of") gives a [`{}`](https://rdrr.io/r/base/Paren.html) set, because
+  the result lists the days that remain, not one choice among them.
 
 ## Usage
 
@@ -29,23 +43,22 @@ e1 %union% e2
 
 - e1, e2:
 
-  Messy date or other class objects
+  `mdate` objects, or objects that
+  [`as_messydate()`](https://globalgov.github.io/messydates/reference/coerce_to.md)
+  can read.
 
 ## Value
 
-A vector of the same mode for `%intersect%`, or a common mode for
-`%union%`.
+An `mdate` vector with the common length of `e1` and `e2`.
 
 ## Details
 
-Both kinds of set expand to the same members, so these operators return
-the same dates for [`{}`](https://rdrr.io/r/base/Paren.html) ("all
-members of") and `[]` ("one member of") alike. What differs is the
-reading: for a [`{}`](https://rdrr.io/r/base/Paren.html) set the result
-lists dates that are shared with (or covered by) the other operand,
-whereas for a `[]` set it lists the *candidates* that remain possible,
-so an empty intersection rules the other operand out rather than showing
-no overlap.
+Both kinds of set expand to the same members. For a
+[`{}`](https://rdrr.io/r/base/Paren.html) set the result lists the dates
+that are shared with (or covered by) the other operand. For a `[]` set
+it lists the *candidates* that remain possible, so an empty intersection
+rules the other operand out rather than showing no overlap. The
+operators work on days, so a time of day is dropped.
 
 ## Functions
 
@@ -57,16 +70,7 @@ no overlap.
 
 ``` r
 as_messydate("2012-01-01..2012-01-20") %intersect% as_messydate("2012-01")
-#>  [1] "2012-01-01" "2012-01-02" "2012-01-03" "2012-01-04" "2012-01-05"
-#>  [6] "2012-01-06" "2012-01-07" "2012-01-08" "2012-01-09" "2012-01-10"
-#> [11] "2012-01-11" "2012-01-12" "2012-01-13" "2012-01-14" "2012-01-15"
-#> [16] "2012-01-16" "2012-01-17" "2012-01-18" "2012-01-19" "2012-01-20"
+#>  'mdate' chr "2012-01-01..2012-01-20"
 as_messydate("2012-01-01..2012-01-20") %union% as_messydate("2012-01")
-#>  [1] "2012-01-01" "2012-01-02" "2012-01-03" "2012-01-04" "2012-01-05"
-#>  [6] "2012-01-06" "2012-01-07" "2012-01-08" "2012-01-09" "2012-01-10"
-#> [11] "2012-01-11" "2012-01-12" "2012-01-13" "2012-01-14" "2012-01-15"
-#> [16] "2012-01-16" "2012-01-17" "2012-01-18" "2012-01-19" "2012-01-20"
-#> [21] "2012-01-21" "2012-01-22" "2012-01-23" "2012-01-24" "2012-01-25"
-#> [26] "2012-01-26" "2012-01-27" "2012-01-28" "2012-01-29" "2012-01-30"
-#> [31] "2012-01-31"
+#>  'mdate' chr "2012-01"
 ```

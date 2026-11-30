@@ -19,7 +19,7 @@ wherever possible and update your scripts accordingly."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,31 +58,100 @@ wherever possible and update your scripts accordingly.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">is_element</span><span class="op">(</span><span class="va">.data</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">as_approximate</span><span class="op">(</span><span class="va">x</span>, component <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">md_intersect</span><span class="op">(</span><span class="va">.data</span><span class="op">)</span></span>
+<span><span class="fu">as_uncertain</span><span class="op">(</span><span class="va">x</span>, component <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">md_union</span><span class="op">(</span><span class="va">.data</span><span class="op">)</span></span>
+<span><span class="fu">is_precise</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">md_multiset</span><span class="op">(</span><span class="va">.data</span><span class="op">)</span></span>
+<span><span class="fu">is_uncertain</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">messyduration</span><span class="op">(</span><span class="va">.data</span><span class="op">)</span></span>
+<span><span class="fu">is_approximate</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">as_approximate</span><span class="op">(</span><span class="va">x</span>, component <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span><span class="fu">is_bce</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">as_uncertain</span><span class="op">(</span><span class="va">x</span>, component <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">is_similar</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">approximate</span><span class="op">(</span><span class="va">x</span>, component <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">uncertain</span><span class="op">(</span><span class="va">x</span>, component <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">on_or_before</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">on_or_after</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_intersecting</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">is_subset</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">expand</span><span class="op">(</span><span class="va">x</span>, approx_range <span class="op">=</span> <span class="fl">0</span>, by <span class="op">=</span> <span class="st">"day"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">contract</span><span class="op">(</span><span class="va">x</span>, collapse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">md_problems</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-x-y">x, y<a class="anchor" aria-label="anchor" href="#arg-x-y"></a></dt>
+<dd><p><code>mdate</code> objects.</p></dd>
+
+
+<dt id="arg-component">component<a class="anchor" aria-label="anchor" href="#arg-component"></a></dt>
+<dd><p>The component to tag. See <a href="parse_tag.html">parse_tag</a>.</p></dd>
+
+
+<dt id="arg-approx-range">approx_range<a class="anchor" aria-label="anchor" href="#arg-approx-range"></a></dt>
+<dd><p>See <a href="convert_expand.html">convert_expand</a>.</p></dd>
+
+
+<dt id="arg-by">by<a class="anchor" aria-label="anchor" href="#arg-by"></a></dt>
+<dd><p>Granularity of enumeration, "day" by default.</p></dd>
+
+
+<dt id="arg-collapse">collapse<a class="anchor" aria-label="anchor" href="#arg-collapse"></a></dt>
+<dd><p>Should a range that covers a whole month or year
+become that month or year? <code>TRUE</code> by default.</p></dd>
+
+</dl></div>
+    <div class="section level2">
     <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a></h2>
 
-<ul><li><p><code>is_element()</code>: Deprecated on 2023-08-25.</p></li>
-<li><p><code>md_intersect()</code>: Deprecated on 2023-08-25.</p></li>
-<li><p><code>md_union()</code>: Deprecated on 2023-08-25.</p></li>
-<li><p><code>md_multiset()</code>: Deprecated on 2023-08-25.</p></li>
-<li><p><code>messyduration()</code>: Deprecated on 2023-08-25.</p></li>
-<li><p><code>as_approximate()</code>: Deprecated on 2026-07-09.</p></li>
-<li><p><code>as_uncertain()</code>: Deprecated on 2026-07-09.</p></li>
+<ul><li><p><code>as_approximate()</code>: Deprecated on 2026-07-09. Removed in messydates 1.3.0.</p></li>
+<li><p><code>as_uncertain()</code>: Deprecated on 2026-07-09. Removed in messydates 1.3.0.</p></li>
+<li><p><code>is_precise()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_precise()</a></code>.</p></li>
+<li><p><code>is_uncertain()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_uncertain()</a></code>.</p></li>
+<li><p><code>is_approximate()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_approximate()</a></code>.</p></li>
+<li><p><code>is_bce()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_bce()</a></code>.</p></li>
+<li><p><code>is_similar()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_similar()</a></code>.</p></li>
+<li><p><code>approximate()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="parse_tag.html">tag_approximate()</a></code>.</p></li>
+<li><p><code>uncertain()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="parse_tag.html">tag_uncertain()</a></code>.</p></li>
+<li><p><code>on_or_before()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="parse_tag.html">tag_before()</a></code>.</p></li>
+<li><p><code>on_or_after()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="parse_tag.html">tag_after()</a></code>.</p></li>
+<li><p><code>is_intersecting()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_intersecting()</a></code>, which is element-wise.</p></li>
+<li><p><code>is_subset()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="operate_statements.html">date_is_subset()</a></code>, which is element-wise.</p></li>
+<li><p><code>expand()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="convert_expand.html">compatible_dates()</a></code>.
+The argument <code>by</code> is not in <code><a href="convert_expand.html">compatible_dates()</a></code>.
+To make a sequence of times, use <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code>.</p></li>
+<li><p><code>contract()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="coerce_to.html">as_messydate()</a></code> on a list of dates,
+or <code>as_messydate(compatible_dates(x))</code> for an <code>mdate</code>.</p></li>
+<li><p><code>md_problems()</code>: Deprecated in messydates 1.2.0. Removed in 1.4.0.
+Use <code><a href="parse_problems.html">parse_problems()</a></code>.</p></li>
 </ul></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

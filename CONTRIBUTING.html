@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,53 +35,156 @@
 
 <div id="contributing" class="section level1">
 
-<p>Contributions to <code>messydates</code>, whether in the form of issue identification, bug fixes, new code or documentation are encouraged and welcome.</p>
-<div class="section level2">
-<h2 id="git">Git<a class="anchor" aria-label="anchor" href="#git"></a></h2>
-<p><code>globalgov</code> projects are maintained using the git version control system. A plain-English introduction to git can be found <a href="https://blog.red-badger.com/2016/11/29/gitgithub-in-plain-english" class="external-link">here</a>. I recommend you read this before continuing. A more recent motivation can be found <a href="https://www.r-bloggers.com/2024/04/git-gud-version-control-best-practices/" class="external-link">here</a>. It will explain the basics of git version control, committing and repos, pulling and pushing, branching and merging.</p>
-<p>Using git from the command line on your lap- or desktop can be intimidating, but I recommend <a href="https://git-fork.com" class="external-link">Fork</a> software for Mac and Windows. This allows mostly visual management of commits, diffs, branches, etc. There are various other git software packages available, but this one is fairly fully featured.</p>
-<p>The GitHub page allows to access the issues assigned to you and check the commits. You can also access the documents in the repository, although this won’t be necessary after you have cloned it on your computer via Fork.</p>
-</div>
-<div class="section level2">
-<h2 id="fork">Fork<a class="anchor" aria-label="anchor" href="#fork"></a></h2>
-<div class="section level3">
-<h3 id="cloning">Cloning<a class="anchor" aria-label="anchor" href="#cloning"></a></h3>
-<p>Once you have downloaded Fork, the first thing you have to do is to clone the remote repository on your computer. Before cloning, you will be able to choose on which <code>branch</code> you want to work: develop or main.</p>
-</div>
-<div class="section level3">
-<h3 id="pull">Pull<a class="anchor" aria-label="anchor" href="#pull"></a></h3>
-<p>This command allows you to <code>pull</code> changes from the remote repository to your local repository. Make sure you do that before starting working on your files so you have the newest versions. When pulling, make sure you choose main or develop, depending on the branch you decided to work with. Once you pulled, you have now all the new commits and files and you can start working on your assigned tasks. Note that you can access and open the files either from the Finder or from Fork.</p>
-</div>
-<div class="section level3">
-<h3 id="commit-and-push">Commit and Push<a class="anchor" aria-label="anchor" href="#commit-and-push"></a></h3>
-<p>Once you have made modifications on a file and saved them, it will appear in your <code>commit</code> window. Here you can control one last time your file, write the commit message with the issue reference (see below) and commit. Once your commit is ready, you can <code>push</code> them to the origin/main repository. Note that you can click the “push immediately” box in the commit window if you don’t want to do it in two steps. If you are working on a separate branch, it is important to select this branch when pushing to origin/main.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="issues-and-tests">Issues and tests<a class="anchor" aria-label="anchor" href="#issues-and-tests"></a></h2>
-<p>Please use the issues tracker on GitHub to identify any function-related issues. You can use these issues to track progress on the issue and to comment or continue a conversation on that issue.</p>
-<p>The most useful issues are ones that precisely identify an error, or propose a test that should pass but instead fails. This package uses the <code>testthat</code> package for testing functions. Please see the <a href="https://testthat.r-lib.org" class="external-link">testthat website</a> for more details.</p>
-</div>
-<div class="section level2">
-<h2 id="bug-fixing-or-adding-new-code">Bug fixing or adding new code<a class="anchor" aria-label="anchor" href="#bug-fixing-or-adding-new-code"></a></h2>
-<p>Independent or assigned code contributions are most welcome. When writing new code, please follow <a href="https://www.r-bloggers.com/%F0%9F%96%8A-r-coding-style-guide/" class="external-link">standard R guidelines</a>. It can help to use packages such as <code>lintr</code>, <code>goodpractice</code> and <code>formatR</code> to ensure these are followed.</p>
-</div>
-<div class="section level2">
-<h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a></h2>
-<p>A final way of contributing to the package is in developing the vignettes/articles that illustrate the value added in the package. Please contact me with any proposals here.</p>
+<p>Contributions to <code>messydates</code>, whether in the form of issue identification, bug fixes, new code or documentation, are encouraged and welcome.</p>
 <p>Please note that the <code>messydates</code> project is released with a <a href="CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
+<div class="section level2">
+<h2 id="contents">Contents<a class="anchor" aria-label="anchor" href="#contents"></a></h2>
+<p>Each entry says when to read the section. Update this list whenever a heading below is added, renamed, or moved.</p>
+<ul><li>
+<a href="#identifying-issues">Identifying issues</a>: before you report a bug or ask for a feature</li>
+<li>
+<a href="#package-architecture">Package architecture</a>
+<ul><li>
+<a href="#project-overview">Project overview</a>: to decide whether a change keeps the design principle</li>
+</ul></li>
+<li>
+<a href="#design-principles">Design principles</a>
+<ul><li>
+<a href="#pleasant-predictability">Pleasant predictability</a>: before you choose an argument order</li>
+<li>
+<a href="#naming">Naming</a>: before you name a new function or operator</li>
+<li>
+<a href="#vocabulary">Vocabulary</a>: before you write documentation, NEWS, or the paper</li>
+</ul></li>
+<li>
+<a href="#developing">Developing</a>
+<ul><li>
+<a href="#common-commands">Common commands</a>: to load, document, test, or check the package</li>
+<li>
+<a href="#file-organization-file-naming--verbpurpose">File organization</a>: to find a function, or the file for a new one</li>
+<li>
+<a href="#time-of-day-support">Time-of-day support</a>: before you change how times are parsed</li>
+<li>
+<a href="#prose-in-other-languages">Prose in other languages</a>: before you add a language, or change a word that the prose parser reads</li>
+<li>
+<a href="#tests">Tests</a>: before you add a test, or when a change must not alter output</li>
+<li>
+<a href="#deprecation">Deprecation</a>: before you rename or remove a function or an argument, and at each minor release</li>
+</ul></li>
+<li>
+<a href="#documenting">Documenting</a>
+<ul><li>
+<a href="#readme-vignettes-and-website">README, vignettes, and website</a>: before you edit the README or a vignette, and whenever you export a function</li>
+<li>
+<a href="#newsmd-conventions"><code>NEWS.md</code> conventions</a>: before you write a <code>NEWS.md</code> entry or a commit message</li>
+</ul></li>
+<li>
+<a href="#releasing">Releasing</a>
+<ul><li>
+<a href="#branching-and-ci">Branching and CI</a>: to choose a branch, or to read a failed check</li>
+<li>
+<a href="#versioning">Versioning</a>: before you open a pull request into <code>main</code>
+</li>
+<li>
+<a href="#checking-downstream-packages">Checking downstream packages</a>: before you change the class, or what a function returns</li>
+<li>
+<a href="#releasing-to-cran">Releasing to CRAN</a>: before a submission to CRAN</li>
+</ul></li>
+<li>
+<a href="#git-for-new-contributors">Git for new contributors</a>: if git is new to you</li>
+</ul></div>
+<div class="section level2">
+<h2 id="identifying-issues">Identifying issues<a class="anchor" aria-label="anchor" href="#identifying-issues"></a></h2>
+<p>Please use the issues tracker on GitHub to identify any function-related issues. You can use these issues to track progress on the issue and to comment or continue a conversation on that issue. The most useful issues are ones that precisely identify an error, or propose a test that should pass but instead fails.</p>
 </div>
 <div class="section level2">
 <h2 id="package-architecture">Package architecture<a class="anchor" aria-label="anchor" href="#package-architecture"></a></h2>
 <div class="section level3">
 <h3 id="project-overview">Project overview<a class="anchor" aria-label="anchor" href="#project-overview"></a></h3>
-<p><code>messydates</code> is an R package implementing ISO 8601-2:2019(E) “messy” dates and times. It introduces an <code>mdate</code> S3 class (a character vector under the hood) that can represent unspecified components (<code>X</code>), approximate (<code>~</code>) and uncertain (<code>?</code>, or both <code>%</code>) annotations, ranges (<code>..</code>), open-ended ranges (<code>..2019-01-01</code> / <code>2009-01-01..</code>), sets (<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>/<code>[]</code>), and sub-day times of day with the same annotation system.</p>
+<p><code>messydates</code> is an R package implementing ISO 8601-2:2019(E) “messy” dates and times. It introduces an <code>mdate</code> class, a <code>vctrs</code> vector over a character vector, that can represent unspecified components (<code>X</code>), approximate (<code>~</code>) and uncertain (<code>?</code>, or both <code>%</code>) annotations, ranges (<code>..</code>), open-ended ranges (<code>..2019-01-01</code> / <code>2009-01-01..</code>), sets (<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>/<code>[]</code>), and sub-day times of day with the same annotation system. Durations have their own class, <code>mduration</code>, built the same way.</p>
 <p>The design principle is: retain and reason about imprecision, and only resolve to a single precise date/time when the user explicitly asks for it (via <code>min</code>/<code>max</code>/<code>mean</code>/<code>median</code>/<code>random</code> resolution). New functionality should preserve that principle rather than resolving imprecision early or discarding annotations.</p>
 </div>
-<div class="section level3">
-<h3 id="consistency">Consistency<a class="anchor" aria-label="anchor" href="#consistency"></a></h3>
-<p>We are aiming for pleasant predictability in terms of user experience. To that end, we have a regular syntax that users can rely on producing expected effects. Functions in the same family (<code>as_*()</code>, <code><a href="https://lubridate.tidyverse.org/reference/year.html" class="external-link">year()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/day.html" class="external-link">day()</a></code>, <code><a href="reference/convert_expand.html">expand()</a></code>/<code><a href="reference/convert_contract.html">contract()</a></code>, etc.) should share argument order and naming, so that behaviour is guessable across the family.</p>
 </div>
+<div class="section level2">
+<h2 id="design-principles">Design principles<a class="anchor" aria-label="anchor" href="#design-principles"></a></h2>
+<div class="section level3">
+<h3 id="pleasant-predictability">Pleasant predictability<a class="anchor" aria-label="anchor" href="#pleasant-predictability"></a></h3>
+<p>We are aiming for pleasant predictability in terms of user experience. To that end, we have a regular syntax that users can rely on producing expected effects. Functions in the same family (<code>as_*()</code>, <code><a href="https://lubridate.tidyverse.org/reference/year.html" class="external-link">year()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/month.html" class="external-link">month()</a></code>/<code><a href="https://lubridate.tidyverse.org/reference/day.html" class="external-link">day()</a></code>, <code>tag_*()</code>, etc.) should share argument order and naming, so that behaviour is guessable across the family.</p>
+</div>
+<div class="section level3">
+<h3 id="naming">Naming<a class="anchor" aria-label="anchor" href="#naming"></a></h3>
+<p>Use these rules to name a new exported function or operator. The rules apply to new names. Existing names that do not obey them stay as they are until a deprecation cycle renames them (see <code>R/messydates-defunct.R</code>), and each rename gets a NEWS entry.</p>
+<ol style="list-style-type: decimal"><li>
+<strong>Use an existing generic</strong> (from base R, <code>stats</code>, or <code>lubridate</code>) only when the meaning and the return type agree with that generic. For example, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> reduces a vector to one value, <code>&lt;</code> returns a logical vector, and <code><a href="https://lubridate.tidyverse.org/reference/year.html" class="external-link">year()</a></code> returns a number for each element. Do not write a method that gives a familiar generic a different meaning.</li>
+<li>
+<strong>Use <code>v</code> + the generic name</strong> (<code><a href="reference/resolve_extrema.html">vmin()</a></code>, <code><a href="reference/resolve_extrema.html">vmax()</a></code>, <code><a href="reference/resolve_tendency.html">vmean()</a></code>, <code><a href="reference/resolve_tendency.html">vmedian()</a></code>, <code><a href="reference/resolve_tendency.html">vmodal()</a></code>, <code><a href="reference/resolve_probabilistically.html">vrandom()</a></code>) only for the element-wise form of a generic that reduces a vector to one value. The result has the same length as the input. Do not use the <code>v</code> prefix for any other purpose.</li>
+<li>
+<strong>Use <code>%word%</code></strong> (<code>%union%</code>, <code>%intersect%</code>) for a binary set operation. <strong>Use <code>%letters%</code></strong> (<code>%l%</code>, <code>%g%</code>, <code>%le%</code>, <code>%ge%</code>, <code>%&gt;&lt;%</code>, <code>%&gt;=&lt;%</code>) only for an operator that returns a proportion. Do not add new letter operators.</li>
+<li>
+<strong>Use <code>date_is_</code> + adjective</strong> for a new predicate, for example <code><a href="reference/operate_statements.html">date_is_empty()</a></code>. A predicate is element-wise and returns a logical vector of the same length as its input. A missing input gives <code>NA</code>. The <code>date_</code> stem keeps the name clear of common predicates in other packages (for example <code><a href="https://rlang.r-lib.org/reference/is_empty.html" class="external-link">rlang::is_empty()</a></code> and <code><a href="https://rlang.r-lib.org/reference/is_empty.html" class="external-link">purrr::is_empty()</a></code>). In 1.2.0, <code><a href="reference/defunct.html">is_precise()</a></code>, <code><a href="reference/defunct.html">is_uncertain()</a></code>, <code><a href="reference/defunct.html">is_approximate()</a></code>, <code><a href="reference/defunct.html">is_bce()</a></code> and <code><a href="reference/defunct.html">is_similar()</a></code> became <code><a href="reference/operate_statements.html">date_is_precise()</a></code>, <code><a href="reference/operate_statements.html">date_is_uncertain()</a></code>, <code><a href="reference/operate_statements.html">date_is_approximate()</a></code>, <code><a href="reference/operate_statements.html">date_is_bce()</a></code> and <code><a href="reference/operate_statements.html">date_is_similar()</a></code>. The old names are soft-deprecated aliases in <code>R/messydates-defunct.R</code>. Inside the package, use only the new names. <code><a href="reference/operate_statements.html">is_messydate()</a></code> is a class test (see rule 5), and it keeps its name. Also in 1.2.0, <code><a href="reference/defunct.html">is_intersecting()</a></code> and <code><a href="reference/defunct.html">is_subset()</a></code> became the element-wise <code><a href="reference/operate_statements.html">date_is_intersecting()</a></code> and <code><a href="reference/operate_statements.html">date_is_subset()</a></code>. <strong>Use <code>date_by_</code> + the same adjective</strong> for the measure that goes with a <code>date_is_</code> predicate, as <code>node_by_*()</code> goes with <code>node_is_*()</code> in netrics, for example <code><a href="reference/operate_within.html">date_by_intersecting()</a></code>. It is element-wise, returns a number between 0 and 1, and is above 0 exactly when the predicate is <code>TRUE</code>. Use it, and not a new letter operator, when the proportion needs further arguments such as <code>within</code>.</li>
+<li>
+<strong>Use the <code>messydate</code> or <code>messyduration</code> stem</strong> only for class infrastructure: <code><a href="reference/class_mdate.html">new_messydate()</a></code>, <code><a href="reference/class_mdate.html">validate_messydate()</a></code>, <code><a href="reference/class_mdate.html">make_messydate()</a></code>, <code><a href="reference/coerce_to.html">as_messydate()</a></code>, and <code><a href="reference/operate_statements.html">is_messydate()</a></code>. Do not use this stem for an operation on a messy date.</li>
+<li>
+<strong>Use <code>tag_</code> + adjective</strong> for a function that adds ISO 8601-2 notation to a value, for example <code><a href="reference/parse_tag.html">tag_approximate()</a></code>, <code><a href="reference/parse_tag.html">tag_uncertain()</a></code>, <code><a href="reference/parse_tag.html">tag_unspecified()</a></code>, <code><a href="reference/parse_tag.html">tag_before()</a></code> and <code><a href="reference/parse_tag.html">tag_after()</a></code>. The function returns an <code>mdate</code> of the same length as its input. Give each <code>tag_</code> function a matching <code>date_is_</code> predicate (rule 4), and make sure that <code><a href="reference/parse_tag.html">untag()</a></code> can remove the notation where the notation does not discard information. In 1.2.0, <code><a href="reference/defunct.html">approximate()</a></code>, <code><a href="reference/defunct.html">uncertain()</a></code>, <code><a href="reference/defunct.html">on_or_before()</a></code> and <code><a href="reference/defunct.html">on_or_after()</a></code> became <code>tag_</code> functions.</li>
+<li>
+<strong>Check each new name</strong> against <code>base</code>, <code>stats</code>, <code>lubridate</code>, the tidyverse, and <code>rlang</code> before you export it. If one of these packages exports the name, choose a different name. For example, <code><a href="reference/convert_expand.html">compatible_dates()</a></code> replaced <code><a href="reference/defunct.html">expand()</a></code> in 1.2.0, because <code>tidyr</code> exports <code><a href="reference/defunct.html">expand()</a></code> with a different meaning.</li>
+</ol></div>
+<div class="section level3">
+<h3 id="vocabulary">Vocabulary<a class="anchor" aria-label="anchor" href="#vocabulary"></a></h3>
+<p>Use these terms with these meanings in documentation, vignettes, NEWS, and the paper. Use one term for one idea, and do not swap in a synonym for variety.</p>
+<p><strong>The record</strong></p>
+<ul><li>
+<strong>True date</strong>: when the event happened. Usually unknown.</li>
+<li>
+<strong>Record</strong>: what the source says about the date.</li>
+<li>
+<strong>Compatible set</strong>: every date consistent with the record. <code><a href="reference/convert_expand.html">compatible_dates()</a></code> returns it; <code><a href="reference/resolve_extrema.html">vmin()</a></code> and <code><a href="reference/resolve_extrema.html">vmax()</a></code> return its ends.</li>
+<li>
+<strong>Messy date</strong>: a record whose compatible set holds more than one date. Messiness is a property of the record alone.</li>
+<li>
+<strong>Imprecision</strong>: the general phenomenon, in prose only. In the paper, the statistical name is <em>coarsened data</em> (Heitjan and Rubin 1991).</li>
+<li>
+<strong>Precision</strong>: the finest component a record specifies (day, month, year), as <code><a href="reference/component_extract.html">precision()</a></code> reports it.</li>
+</ul><p><strong>Annotations</strong> (use the ISO 8601-2 names)</p>
+<ul><li>
+<strong>Unspecified</strong> (<code>X</code>): a component that the record does not give, such as the century in <code>XX29</code>.</li>
+<li>
+<strong>Approximate</strong> (<code>~</code>): the source gives the value as an estimate.</li>
+<li>
+<strong>Uncertain</strong> (<code>?</code>): the source itself is in doubt. Reserve “uncertain” for this annotation, and use “uncertainty” only for the uncertainty of an estimate.</li>
+<li>
+<strong>Range</strong> (<code>..</code>), <strong>open-ended range</strong> (<code>..2019</code> or <code>2019..</code>), and <strong>set</strong> (<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> for all of, <code>[]</code> for one of).</li>
+<li>
+<strong>Empty set</strong> (<code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>): a record that is known to contain no date, for example the intersection of two dates that do not overlap. It is not a missing value: <code>NA</code> is a date that is not known. ISO 8601-2 requires a set to have at least one member, so the empty set is a messydates extension to the standard. The element-wise resolution functions (<code><a href="reference/resolve_extrema.html">vmin()</a></code> and the others) give <code>NA</code> for it, because it holds no date to resolve to. Other element-wise functions, such as <code><a href="reference/parse_tag.html">tag_approximate()</a></code> and <code>+</code>, give <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> again. <code><a href="reference/convert_expand.html">compatible_dates()</a></code> gives no dates for it, and <code><a href="reference/coerce_to.html">as_messydate()</a></code> on an empty list element gives <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>. Functions that reduce a vector to one value (<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and the others) leave it out, because it adds no date to the union.</li>
+</ul><p><strong>Two different operations on precision</strong></p>
+<p>These two are opposites, and they must not be confused.</p>
+<ul><li>
+<strong>False precision</strong>: a record shown at a finer precision than the evidence supports, so that the compatible set is replaced by one date and then discarded. For example, <code>2020</code> becomes <code>2020-01-01</code>. We call the step that does this <strong>flattening</strong>, and it is what the package exists to prevent.</li>
+<li>
+<strong>Temporal aggregation</strong>: precise dates grouped into coarser units for an analysis. For example, <code>2020-01-01</code> becomes <code>2020</code>. This loses information too, but on purpose, and the analyst knows it. It is the subject of an older literature (Freeman 1989; Shellman 2004).</li>
+</ul><p><strong>The analysis</strong></p>
+<ul><li>
+<strong>Level of aggregation</strong>: the unit of time an analysis uses (day, week, month, year). Always write “level of aggregation” (or “aggregation level”) in full, because a bare “level” is ambiguous with precision and with factor levels in R.</li>
+<li>
+<strong>Cell</strong>: one unit at that level, such as May 1997 in a monthly analysis.</li>
+<li>
+<strong>Resolution</strong>: choosing one date from the compatible set at analysis time. Never use “resolution” to mean the level of aggregation.</li>
+<li>
+<strong>Rule</strong>: the way resolution chooses a date: earliest (<code><a href="reference/resolve_extrema.html">vmin()</a></code>), latest (<code><a href="reference/resolve_extrema.html">vmax()</a></code>), midpoint (<code><a href="reference/resolve_tendency.html">vmean()</a></code>), median (<code><a href="reference/resolve_tendency.html">vmedian()</a></code>), or random (<code><a href="reference/resolve_probabilistically.html">vrandom()</a></code>).</li>
+<li>
+<strong>Corner cases</strong>: the estimates under the earliest and latest rules. These are not bounds on the estimate.</li>
+<li>
+<strong>Labile</strong>: a messy date is labile for an analysis when its compatible set spans more than one cell, or more than one outcome of a comparison. Lability is a property of the record <em>and</em> the analysis: <code>1997-05</code> is labile at the week level but not at the year level. In the language of rough sets (Pawlak 1982), a labile date lies in the boundary region of the partition.</li>
+<li>
+<strong>Exposure</strong>: the share of labile dates in an analysis, optionally weighted by their influence on the estimate.</li>
+<li>
+<strong>Coarsening mechanism</strong>: how the compatible set relates to the true date. It is <em>at random</em> when the true date is equally likely anywhere in the set, and <em>informative</em> otherwise, as under a reporting lag.</li>
+<li>
+<strong>Dating effect</strong>: the difference in an estimate across rules.</li>
+</ul></div>
+</div>
+<div class="section level2">
+<h2 id="developing">Developing<a class="anchor" aria-label="anchor" href="#developing"></a></h2>
 <div class="section level3">
 <h3 id="common-commands">Common commands<a class="anchor" aria-label="anchor" href="#common-commands"></a></h3>
 <p>This is a standard R package developed with <code>devtools</code>/<code>roxygen2</code>. Run these from an R console with the working directory set to the package root (or via <code>Rscript -e</code>).</p>
@@ -97,92 +200,192 @@
 </li>
 <li>Lint: <code><a href="https://lintr.r-lib.org/reference/lint.html" class="external-link">lintr::lint_package()</a></code>
 </li>
-<li>Spell check: <code><a href="https://docs.ropensci.org/spelling//reference/spell_check_package.html" class="external-link">spelling::spell_check_package()</a></code>
+<li>Spell check: <code><a href="https://docs.ropensci.org/spelling/reference/spell_check_package.html" class="external-link">spelling::spell_check_package()</a></code>
 </li>
-<li>Code coverage: <code><a href="http://covr.r-lib.org/reference/package_coverage.html" class="external-link">covr::package_coverage()</a></code>
+<li>Code coverage: <code><a href="https://covr.r-lib.org/reference/package_coverage.html" class="external-link">covr::package_coverage()</a></code>
+</li>
+<li>Time the parser and the resolution functions: <code>Rscript data-raw/benchmark.R</code>
 </li>
 <li>Build pkgdown site locally: <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code>
 </li>
-</ul><p>There is no non-R build system — no package.json/Makefile.</p>
-<p>Note that <code>README.md</code> is generated from <code>README.Rmd</code> — edit <code>README.Rmd</code> and re-knit (<code><a href="https://devtools.r-lib.org/reference/build_readme.html" class="external-link">devtools::build_readme()</a></code>), never edit <code>README.md</code> directly.</p>
+</ul><p>There is no build system outside R: no <code>package.json</code> and no <code>Makefile</code>.</p>
 <p><code>DESCRIPTION</code> sets <code>Config/testthat/parallel: true</code> for CI. Some local setups cannot spawn the parallel testthat subprocesses; if the suite fails to start rather than failing a test, force sequential execution with <code>Sys.setenv(TESTTHAT_PARALLEL = "false")</code> before <code>testthat::test_dir("tests/testthat")</code> rather than changing the <code>DESCRIPTION</code> setting. <code><a href="https://devtools.r-lib.org/reference/check.html" class="external-link">devtools::check()</a></code> is unaffected.</p>
+<p>When writing new code, please follow <a href="https://www.r-bloggers.com/%F0%9F%96%8A-r-coding-style-guide/" class="external-link">standard R guidelines</a>. Packages such as <code>lintr</code>, <code>goodpractice</code> and <code>formatR</code> help to check this.</p>
 </div>
 <div class="section level3">
 <h3 id="file-organization-file-naming--verbpurpose">File organization (file naming = verb/purpose)<a class="anchor" aria-label="anchor" href="#file-organization-file-naming--verbpurpose"></a></h3>
-<p><code>R/</code> files are grouped by verb/purpose, not by exported function, so related functions across the public API often live in different files that share a prefix:</p>
+<p><code>R/</code> files are grouped by verb/purpose, not by exported function, so related functions across the public API often live in different files that share a prefix. The prefix also gives the <code>NEWS.md</code> heading for a change (see <a href="#grouping">Grouping</a>).</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Prefix</th>
 <th>Contains</th>
 </tr></thead><tbody><tr><td><code>class_*.R</code></td>
-<td>the <code>mdate</code> class itself: <code>class_mdate.R</code> holds the constructor/validator (<code><a href="reference/class_mdate.html">new_messydate()</a></code>/<code><a href="reference/class_mdate.html">validate_messydate()</a></code>/<code><a href="reference/class_mdate.html">make_messydate()</a></code>) <em>and</em> the S3 dispatch methods (<code>print</code>/<code>format</code>/<code>Ops</code>/comparison); <code>class_methods.R</code> covers basic vector semantics (<code>[</code>, <code>[&lt;-</code>, <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, <code><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep()</a></code>) so that <code>mdate</code> behaves like an ordinary vector; duration handling lives in <code>class_mduration.R</code>
+<td>the <code>mdate</code> class itself: <code>class_mdate.R</code> holds the constructor/validator (<code><a href="reference/class_mdate.html">new_messydate()</a></code>/<code><a href="reference/class_mdate.html">validate_messydate()</a></code>/<code><a href="reference/class_mdate.html">make_messydate()</a></code>) <em>and</em> the S3 dispatch methods (<code>print</code>/<code>format</code>/<code>Ops</code>/comparison); <code>class_methods.R</code> holds the <code>vctrs</code> methods (type names, <code>vec_ptype2()</code>, <code>vec_cast()</code>) that give <code>mdate</code> ordinary vector behaviour for <code>[</code>, <code>[&lt;-</code>, <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, <code><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep()</a></code>, and <code><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique()</a></code>; duration handling lives in <code>class_mduration.R</code>
 </td>
 </tr><tr><td><code>coerce_to_messydate.R</code></td>
-<td>the largest file: <code><a href="reference/coerce_to.html">as_messydate()</a></code>, the main user-facing entry point that parses character strings, <code>Date</code>, <code>POSIXct</code>/<code>POSIXlt</code> into <code>mdate</code>, including the prose parser (Roman numerals, “circa”, “the Ides of March”, decades/centuries, “before X”, comma-separated prose lists, etc. — see the roxygen <code>@section Parsing prose</code> there for the full list of supported conventions)</td>
+<td>
+<code><a href="reference/coerce_to.html">as_messydate()</a></code>, the main user-facing entry point, and its methods for character strings, numbers, <code>Date</code>, <code>POSIXct</code>/<code>POSIXlt</code> and lists; the roxygen <code>@section Parsing prose</code> there lists the prose conventions that the parser reads</td>
+</tr><tr><td><code>parse_text.R</code></td>
+<td>the largest file: the helpers that change text into ISO 8601-2 notation for <code><a href="reference/coerce_to.html">as_messydate()</a></code>, including two-digit years, separators, the order of components, unspecified components, times of day, eras, zero padding, and the prose parser (Roman numerals, “circa”, “the Ides of March”, decades/centuries, “before X”, comma-separated prose lists, etc.)</td>
+</tr><tr><td><code>parse_languages.R</code></td>
+<td>the tables that rewrite prose in other languages (now French) into the English forms that the prose parser reads, for <code>as_messydate(lang = )</code>
+</td>
 </tr><tr><td><code>coerce_from_messydate.R</code></td>
-<td>the inverse: <code>mdate</code> → <code>Date</code>/<code>POSIXct</code>/<code>POSIXlt</code>
+<td>the inverse: <code>mdate</code> to <code>Date</code>/<code>POSIXct</code>/<code>POSIXlt</code>
 </td>
 </tr><tr><td><code>validate_input.R</code></td>
-<td>input validation shared across the coercion pipeline, and <code><a href="reference/md_problems.html">md_problems()</a></code>, which reports what could not be parsed</td>
+<td>input validation shared across the coercion pipeline, and <code><a href="reference/parse_problems.html">parse_problems()</a></code>, which reports what could not be parsed</td>
 </tr><tr><td>
-<code>resolve_extrema.R</code>, <code>resolve_tendency.R</code>
+<code>resolve_extrema.R</code>, <code>resolve_tendency.R</code>, <code>resolve_probabilistically.R</code>
 </td>
-<td>resolution functions (<code><a href="reference/resolve_extrema.html">vmin()</a></code>/<code><a href="reference/resolve_extrema.html">vmax()</a></code>/<code><a href="reference/resolve_tendency.html">vmedian()</a></code>/<code><a href="reference/resolve_tendency.html">vmean()</a></code>/<code><a href="reference/resolve_tendency.html">random()</a></code>, etc.) used to collapse a messy date/range/set to one precise value</td>
-</tr><tr><td>
-<code>component_extract.R</code>, <code>component_annotate.R</code>
+<td>resolution functions that collapse a messy date/range/set to one precise value: the extrema (<code><a href="reference/resolve_extrema.html">vmin()</a></code>/<code><a href="reference/resolve_extrema.html">vmax()</a></code>), the central tendency (<code><a href="reference/resolve_tendency.html">vmedian()</a></code>/<code><a href="reference/resolve_tendency.html">vmean()</a></code>/<code><a href="reference/resolve_tendency.html">vmodal()</a></code>), and random draws (<code><a href="reference/resolve_probabilistically.html">random()</a></code>/<code><a href="reference/resolve_probabilistically.html">vrandom()</a></code>); <code>resolve_probabilistically.R</code> also holds the weights that the draws use for approximate and uncertain values</td>
+</tr><tr><td><code>parse_tag.R</code></td>
+<td>the <code>tag_*()</code> functions and <code><a href="reference/parse_tag.html">untag()</a></code>, which add or remove the annotations <code>~</code>, <code>?</code>, <code>%</code>, <code>X</code> and open-range <code>..</code> on a date or one of its components</td>
+</tr><tr><td><code>component_extract.R</code></td>
+<td>pulling out individual date/time components (year, month, day, hour, and so on), their annotation state, and <code><a href="reference/component_extract.html">precision()</a></code>
 </td>
-<td>pulling out or tagging individual date/time components (year, month, day, hour, …) and their annotation state</td>
 </tr><tr><td>
 <code>convert_expand.R</code>, <code>convert_contract.R</code>, <code>convert_sequence.R</code>
 </td>
-<td>expanding an <code>mdate</code> (range/set/approximate window) out to all compatible concrete dates, contracting a vector of dates back into the most compact messy representation, and generating <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code>-style sequences over <code>mdate</code>s. <code>convert_expand.R</code> is the second-largest file and encodes the “imputation window” logic (default 3 years for year-only approximation, 3 years + 3 months for year-month approximation, etc.) for approximate/censored dates</td>
+<td>
+<code><a href="reference/convert_expand.html">compatible_dates()</a></code>, which gives all the possible dates of an <code>mdate</code> (range/set/approximate window); the internal <code>.contract()</code>, which <code><a href="reference/coerce_to.html">as_messydate()</a></code> uses to change a list of dates back into the shortest messy date; and <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code> over <code>mdate</code>s</td>
 </tr><tr><td><code>operate_*.R</code></td>
-<td>arithmetic on mdates and durations (<code>operate_arithmetic.R</code>), inequality/comparison operators (<code>operate_comparison.R</code>), set operations on mdate sets/ranges (<code>operate_set.R</code>), proportional overlap (<code>operate_proportional.R</code>), and higher-level statement helpers (<code>operate_statements.R</code>)</td>
+<td>arithmetic on mdates and durations (<code>operate_arithmetic.R</code>), inequality/comparison operators (<code>operate_comparison.R</code>), set operations on mdate sets/ranges (<code>operate_set.R</code>), proportional overlap (<code>operate_proportional.R</code>), and the <code>date_is_*()</code> predicates (<code>operate_statements.R</code>)</td>
+</tr><tr><td><code>plot_mdate.R</code></td>
+<td>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for <code>mdate</code>, which draws each messy date by its possible days, with base R graphics only</td>
 </tr><tr><td><code>data_battles.R</code></td>
 <td>a bundled example dataset (<code>battles</code>, in <code>data/battles.rda</code>) used in docs and examples</td>
 </tr><tr><td><code>messydates-defunct.R</code></td>
-<td>deprecated/removed function stubs kept for a graceful transition</td>
+<td>deprecated/removed function stubs kept for a graceful transition (see <a href="#deprecation">Deprecation</a>)</td>
 </tr></tbody></table></div>
 <div class="section level3">
+<h3 id="prose-in-other-languages">Prose in other languages<a class="anchor" aria-label="anchor" href="#prose-in-other-languages"></a></h3>
+<p>The prose parser in <code>parse_text.R</code> reads English only. <code>as_messydate(x, lang = "fr")</code> first rewrites French prose into English prose with the table <code>.prose_fr</code> in <a href="../R/parse_languages.R">R/parse_languages.R</a>, and then parses it as English. English input never goes through a table, so a new language cannot change English results.</p>
+<p>To add a language:</p>
+<ol style="list-style-type: decimal"><li>Add its code to <code>.prose_languages</code>.</li>
+<li>Add a table of regular expressions and their English replacements, in the order of <code>.prose_fr</code>: eras, open ranges, qualifiers, decades, ordinals, units, seasons, connectives, months, and last the short words. A longer phrase must come before any word inside it. Give each pattern with and without accents.</li>
+<li>Map each phrase to an English form that the parser already reads. Check the English form first, e.g. <code>as_messydate("the 5th week of 2026")</code>. Change the English parser only where it has no form for the phrase.</li>
+<li>Add a <code>test-parse_languages.R</code> block with one test for each kind of phrase.</li>
+<li>Ask a native speaker to review the table.</li>
+</ol><p>Spelled-out numbers (“deux mille vingt”) are not translated.</p>
+</div>
+<div class="section level3">
 <h3 id="time-of-day-support">Time-of-day support<a class="anchor" aria-label="anchor" href="#time-of-day-support"></a></h3>
-<p>Times are appended to a date with a space, e.g. <code>2019-03-01 14:30:00</code> (a space is preferred for readability but <code>T</code> is still accepted on input, per ISO 8601-1/RFC 3339). Because <code>:</code> is also a range separator, the parser detects and protects time components before range-splitting occurs, so <code>2009-01-01:2019-01-01</code> still parses as a range while <code>2019-03-01 14:30:00</code> parses as a time. Time components accept the same <code>~</code>/<code>?</code>/<code>%</code>/<code>X</code> annotations as date components. This logic is spread across the coercion pipeline (<code>coerce_to_messydate.R</code>), component extraction, and the arithmetic/sequence files — when changing time parsing, check all three.</p>
+<p>Times are appended to a date with a space, e.g. <code>2019-03-01 14:30:00</code> (a space is preferred for readability but <code>T</code> is still accepted on input, per ISO 8601-1/RFC 3339). Because <code>:</code> is also a range separator, the parser detects and protects time components before range-splitting occurs, so <code>2009-01-01:2019-01-01</code> still parses as a range while <code>2019-03-01 14:30:00</code> parses as a time. Time components accept the same <code>~</code>/<code>?</code>/<code>%</code>/<code>X</code> annotations as date components. This logic is spread across the text parser (<code>parse_text.R</code>), component extraction, and the arithmetic and sequence files. When you change time parsing, check all three.</p>
 </div>
 <div class="section level3">
 <h3 id="tests">Tests<a class="anchor" aria-label="anchor" href="#tests"></a></h3>
-<p>Tests in <code>tests/testthat/</code> mirror the <code>R/</code> files closely by topic (e.g. <code>test-coerce_to.R</code>, <code>test-convert_expand.R</code>, <code>test-operate_set.R</code>), alongside <code>test-time-*.R</code> files that cover time-of-day parsing, annotation, expansion and extraction across those same stages. When adding a feature to one of the <code>R/*.R</code> files above, the corresponding <code>test-*.R</code> file is almost always the right place to add coverage.</p>
-<p><code>testthat</code> edition 3 with parallel execution is configured in <code>DESCRIPTION</code> (<code>Config/testthat/parallel: true</code>).</p>
+<p>Tests in <code>tests/testthat/</code> mirror the <code>R/</code> files closely by topic (e.g. <code>test-coerce_to.R</code>, <code>test-convert_expand.R</code>, <code>test-operate_set.R</code>), alongside <code>test-time-*.R</code> files that cover time-of-day parsing, tagging, expansion and extraction across those same stages. When adding a feature to one of the <code>R/*.R</code> files above, the corresponding <code>test-*.R</code> file is almost always the right place to add coverage.</p>
+<p><code>test-resolve_contract.R</code> holds the rules that every resolution function obeys: each <code>v*()</code> function gives an <code>mdate</code> of the same length as its input, with <code>NA</code> for a missing value and for <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>, a precise date within the bounds of each value, the era of a date before the common era, a precise value back as it is, the names of its input, and an error for an argument that it does not know. The reducers (<code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> to <code><a href="reference/resolve_probabilistically.html">random()</a></code>) give one precise <code>mdate</code> within the bounds of the vector. Add a new resolution function to the lists at the top of that file, so that it must obey the same rules.</p>
+<p><code>test-equivalence.R</code> compares the output of parsing, expansion, and resolution on a fixed set of inputs to a reference in <code>tests/testthat/fixtures/equivalence.rds</code>. Its inputs and helpers are in <code>tests/testthat/helper-equivalence.R</code>. Use it to show that a change made for speed or tidiness does not change any result:</p>
+<ol style="list-style-type: decimal"><li>Make the change, and run <code>test-equivalence.R</code>.</li>
+<li>If it fails, the change altered what users get back. Fix the change, or, only if the new output is intended, rebuild the reference with <code>Rscript data-raw/equivalence_reference.R</code>.</li>
+<li>Record every intended change to output in <code>NEWS.md</code>.</li>
+</ol><p>Run <code>Rscript data-raw/benchmark.R</code> before and after a change made for speed, and give the result in <code>NEWS.md</code> (see <a href="#newsmd-conventions"><code>NEWS.md</code> conventions</a>). Add a row to the benchmark for any new path that is found to be slow.</p>
+</div>
+<div class="section level3">
+<h3 id="deprecation">Deprecation<a class="anchor" aria-label="anchor" href="#deprecation"></a></h3>
+<p>A function that is renamed or removed keeps working under its old name for a time, through a shim in <a href="../R/messydates-defunct.R">R/messydates-defunct.R</a>:</p>
+<ul><li>Document the shim with <code>#' @describeIn defunct Deprecated in messydates X.Y.Z.</code>, name the new function on the next line, and export it.</li>
+<li>For a rename, call <code>.soft_deprecate("&lt;old&gt;()", "&lt;new&gt;()")</code> and then the new function, so that the old name still returns a result. The message shows once in each session.</li>
+<li>Older shims call <code><a href="https://rdrr.io/r/base/Deprecated.html" class="external-link">.Deprecated()</a></code>, which warns each time the old name is used. Use <code>.soft_deprecate()</code> for a new shim.</li>
+<li>Inside the package, use only the new name.</li>
+<li>Record the change as <code>Renamed ... to ...</code> or <code>Removed ...</code> in <code>NEWS.md</code>. Do not add a line that says that the old name still works or gives a message. The shim cycle below is the default in all the packages of this group, so the reader knows it. Write a line only when a shim does not follow the cycle.</li>
+</ul><p>A shim goes through three steps, one for each minor release:</p>
+<ol style="list-style-type: decimal"><li>In the release that renames the function, the shim calls <code>.soft_deprecate()</code>. It gives a message once in each session.</li>
+<li>In the next minor release, the shim gives a warning each time the old name is used.</li>
+<li>In the minor release after that, remove the shim.</li>
+</ol><p>Before step 2 and step 3, run the downstream check (see <a href="#checking-downstream-packages">Checking downstream packages</a>) and tell the maintainers of any package that still uses the old name. At step 1, also remove the shims that completed step 2 in an earlier release. Each shim’s <code>@describeIn</code> line names the release that removes it. For example, the names that 1.2.0 deprecates give a warning in 1.3.0 and go in 1.4.0. A shim needs no tests beyond one that the old name gives the message and still works.</p>
+<p>A change of default behaviour follows the same three steps. For example, in 1.2.0, <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>, <code><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct()</a></code>, <code><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXlt()</a></code> and <code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code> without <code>FUN</code> state the rule that they use for an imprecise value (<code><a href="reference/resolve_extrema.html">vmin()</a></code>) once in each session. In 1.3.0, they give a warning each time, and in 1.4.0, they give an error.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="documenting">Documenting<a class="anchor" aria-label="anchor" href="#documenting"></a></h2>
+<div class="section level3">
+<h3 id="readme-vignettes-and-website">README, vignettes, and website<a class="anchor" aria-label="anchor" href="#readme-vignettes-and-website"></a></h3>
+<p><code>README.md</code> is generated from <code>README.Rmd</code>. Edit <code>README.Rmd</code> and knit it again with <code><a href="https://devtools.r-lib.org/reference/build_readme.html" class="external-link">devtools::build_readme()</a></code>. Never edit <code>README.md</code> directly.</p>
+<p>Vignettes and articles show the value that the package adds. Please contact the maintainer with any proposals here.</p>
+<p>Every exported function must appear in a <code>reference:</code> section of <code>pkgdown/_pkgdown.yml</code>, or the website build fails. The sections follow the file prefixes in <a href="#file-organization-file-naming--verbpurpose">File organization</a>.</p>
 </div>
 <div class="section level3">
 <h3 id="newsmd-conventions">
 <code>NEWS.md</code> conventions<a class="anchor" aria-label="anchor" href="#newsmd-conventions"></a></h3>
-<p><code>NEWS.md</code> groups each version’s changes under <code>##</code> headings so that a reader finds a change where they find the function. Lead with <code>## Package</code> (dependencies, build, branding, website, infrastructure), then the function families in overview order: <code>## Class</code>, <code>## Coercion</code>, <code>## Resolution</code>, <code>## Annotation</code>, <code>## Extraction</code>, <code>## Expand/Contract</code>, <code>## Operations</code>. Some of these name the family rather than the website title, because the site splits or spells a few of them differently: <code>## Coercion</code> and <code>## Resolution</code> stand for “Coerce to” and “Coerce from”, <code>## Annotation</code> and <code>## Extraction</code> for “Components”, and <code>## Expand/Contract</code> for “Manipulation”. Put <code>## Tests</code>, <code>## Vignettes</code> and <code>## Data</code> near the end. Each heading appears at most once per version. Reuse a heading that already fits rather than inventing a new one, and never leave a bullet directly under the version heading.</p>
+<p><code>NEWS.md</code> groups each version’s changes under <code>##</code> headings so that a reader finds a change where they find the function. Lead with <code>## Package</code> (dependencies, build, branding, website, infrastructure), then the function families in this order:</p>
+<table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Heading</th>
+<th>Website group</th>
+<th>Files</th>
+</tr></thead><tbody><tr><td><code>## Class</code></td>
+<td>Class and data: Classes</td>
+<td><code>class_*.R</code></td>
+</tr><tr><td><code>## Parsing</code></td>
+<td>Retain: Make, Check, Mark</td>
+<td>
+<code>coerce_to_messydate.R</code>, <code>validate_input.R</code>, <code>parse_*.R</code>
+</td>
+</tr><tr><td><code>## Resolution</code></td>
+<td>Resolve: Resolve, Convert</td>
+<td>
+<code>coerce_from_messydate.R</code>, <code>resolve_*.R</code>
+</td>
+</tr><tr><td><code>## Expansion</code></td>
+<td>Reason: Describe, Compare and combine</td>
+<td><code>convert_*.R</code></td>
+</tr><tr><td><code>## Extraction</code></td>
+<td>Reason: Describe</td>
+<td><code>component_extract.R</code></td>
+</tr><tr><td><code>## Operations</code></td>
+<td>Reason: Ask, Measure, Compare and combine</td>
+<td><code>operate_*.R</code></td>
+</tr><tr><td><code>## Plotting</code></td>
+<td>Reason: Describe</td>
+<td><code>plot_*.R</code></td>
+</tr></tbody></table><p>Put a change under the heading for the file that holds the function, even where the change came from work on another family. Put <code>## Tests</code>, <code>## Vignettes</code> and <code>## Data</code> near the end. Each heading appears at most once per version. Use only the headings above; do not invent a new one, such as <code>## Statements</code>. Never leave a bullet directly under the version heading.</p>
 <p>A version takes a top-level heading, <code># messydates X.Y.Z</code>. Entries for a version that is not yet released accumulate under the existing top heading, rather than each opening a heading of its own. Update <code>NEWS.md</code> in the same commit or PR as the change it documents.</p>
 <p>Start each bullet with a verb matching the change type:</p>
 <ul><li>
-<code>Added ...</code> — new functionality</li>
+<code>Added ...</code>: new functionality</li>
 <li>
-<code>Fixed ...</code> — bug fixes; if it relates to a GitHub issue, suffix with <code>(closes #123)</code>
-</li>
+<code>Fixed ...</code>: bug fixes</li>
 <li>
-<code>Renamed ... to ...</code> — function or argument name migrations</li>
+<code>Renamed ... to ...</code>: function or argument name migrations</li>
 <li>
-<code>Improved ...</code> — functional updates to existing behaviour</li>
+<code>Improved ...</code>: functional updates to existing behaviour</li>
 <li>
-<code>Updated ...</code> — documentation changes</li>
+<code>Changed ...</code>: a change of behaviour that can break existing code</li>
 <li>
-<code>Removed ...</code> / <code>Dropped ...</code> — functionality or dependencies taken out</li>
+<code>Accelerated ...</code>: the same behaviour, made faster; give the speed-up in a sub-bullet (see below)</li>
 <li>
-<code>Moved ...</code> / <code>Migrated ...</code> — functionality relocated to another package or file</li>
+<code>Updated ...</code>: documentation changes, including this file</li>
 <li>
-<code>Split ...</code> — one function or file divided into several</li>
-</ul><p>Any of these verbs can also lead a sub-bullet.</p>
+<code>Removed ...</code> / <code>Dropped ...</code>: functionality or dependencies taken out</li>
+<li>
+<code>Moved ...</code> / <code>Migrated ...</code>: functionality relocated to another package or file</li>
+<li>
+<code>Split ...</code>: one function or file divided into several</li>
+</ul><p>Any of these verbs can also lead a sub-bullet. A change to a workflow or another build file is <code>Improved ...</code>, not <code>Updated ...</code>.</p>
+<p>An <code>Accelerated ...</code> bullet says how the function was made faster, and a sub-bullet says by how much and for what input, e.g.:</p>
+<pre><code>- Accelerated `as_messydate()` (closes #105)
+  - Prose and time steps run only on elements that can hold prose or a time
+  - ~9x faster for 6,000 plain ISO dates</code></pre>
+<p>Time the old and the new version on the same input (see <a href="#tests">Tests</a>), and give a rounded figure as <code>~40x</code>, a range as <code>~40-140x</code>, or a lower bound as <code>&gt;1000x</code>. Name the input the figure was measured on, since the speed-up usually grows with the size of the vector. Do not add a sub-bullet that says the results are unchanged: <code>Accelerated</code> already says so.</p>
 <p>Name a function by the generic, e.g. <code><a href="reference/coerce_to.html">as_messydate()</a></code>, where the change reaches every class it dispatches on. Where it reaches only one method, spell that method out in full, e.g. <code><a href="reference/coerce_to.html">as_messydate.character()</a></code>, so that a reader knows which classes the change applies to.</p>
-<p>Spell the issue suffix <code>closes</code>, not <code>closed</code> or <code>closing</code>. If a cited GitHub issue was <strong>not</strong> authored by @jhollway, thank the author with an <code>@</code>-tag in the same parentheses, e.g. <code>(closes #94, thanks @njbart)</code>.</p>
+<p>Cite a GitHub issue at the end of the bullet, in parentheses:</p>
+<ul><li>
+<code>(closes #123)</code> where the change completes the issue</li>
+<li>
+<code>(#123)</code> where the change does only part of it, and the issue stays open</li>
+<li>Spell the suffix <code>closes</code>, not <code>closed</code> or <code>closing</code>
+</li>
+<li>GitHub closes the issue only where the same phrase is in a commit message or the pull request description, so put it there too</li>
+<li>If the issue was <strong>not</strong> authored by @jhollway, thank the author with an <code>@</code>-tag in the same parentheses, e.g. <code>(closes #94, thanks @njbart)</code>
+</li>
+</ul><p>Commits should also cite the issue that they work on, where there is one.</p>
 <div class="section level4">
 <h4 id="grouping">Grouping<a class="anchor" aria-label="anchor" href="#grouping"></a></h4>
 <p>Group first, and only then write the bullets. The more entries a version holds, the more this matters.</p>
 <ul><li>Cluster related changes as indented sub-bullets under a lead bullet.</li>
 <li>Where several changes concern one function, lead with an <code>Improved ...</code> bullet naming the function, and put the individual <code>Fixed ...</code>/<code>Added ...</code> points beneath it, so the cluster groups by function rather than by change type.</li>
 <li>Under such a lead bullet, do not name the function again in the sub-bullets, since the lead bullet already carries it.</li>
-<li>Where one decision runs across many functions, lead with the decision rather than with each function.</li>
+<li>Where one decision runs across many functions in one family, lead with the decision rather than with each function, e.g. “Fixed missing values in <code><a href="reference/convert_expand.html">compatible_dates()</a></code> and <code><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq()</a></code>”. Where it runs across families, give each heading its own bullet with the same wording.</li>
 <li>Sub-bullets indent by two spaces, and nest at most one level further (four spaces).</li>
 </ul></div>
 <div class="section level4">
@@ -205,11 +408,11 @@
 <li>Use one word for one thing throughout a version’s entries, rather than varying the wording for effect</li>
 </ul><p>For example, instead of:</p>
 <blockquote>
-<p>Fixed how <code><a href="reference/convert_expand.html">expand()</a></code> applies unspecified-component rules to each member of a set separately, fixing over-expansion of sets whose members had an unspecified month: <code>"{2008-XX-31,2009-XX-31}"</code> gave 671 dates and now gives 24.</p>
+<p>Fixed how <code><a href="reference/defunct.html">expand()</a></code> applies unspecified-component rules to each member of a set separately, fixing over-expansion of sets whose members had an unspecified month: <code>"{2008-XX-31,2009-XX-31}"</code> gave 671 dates and now gives 24.</p>
 </blockquote>
 <p>write:</p>
 <blockquote>
-<p>Fixed <code><a href="reference/convert_expand.html">expand()</a></code> applying unspecified-component rules to a whole set - <code>"{2008-XX-31,2009-XX-31}"</code> gave 671 dates and now gives 24</p>
+<p>Fixed <code><a href="reference/defunct.html">expand()</a></code> applying unspecified-component rules to a whole set - <code>"{2008-XX-31,2009-XX-31}"</code> gave 671 dates and now gives 24</p>
 </blockquote>
 <p>and instead of:</p>
 <blockquote>
@@ -221,18 +424,61 @@
 </blockquote>
 </div>
 </div>
+</div>
+<div class="section level2">
+<h2 id="releasing">Releasing<a class="anchor" aria-label="anchor" href="#releasing"></a></h2>
 <div class="section level3">
 <h3 id="branching-and-ci">Branching and CI<a class="anchor" aria-label="anchor" href="#branching-and-ci"></a></h3>
 <ul><li>
 <code>main</code> is the release branch; <code>develop</code> is the working branch (clone/work on <code>develop</code>).</li>
-<li>PRs into <code>main</code> trigger <a href="workflows/prchecks.yml">prchecks.yml</a>: R CMD check (macOS/Windows/Linux), binary build, codecov, lintr, spell check, and PR metadata checks (DESCRIPTION version bump, PR title/description conventions).</li>
+<li>PRs into <code>main</code> trigger <a href="workflows/prchecks.yml">prchecks.yml</a>: R CMD check (macOS/Windows/Linux), binary build, codecov, lintr, spell check, a reverse-dependency check, and PR metadata checks (DESCRIPTION version bump, PR title/description conventions).</li>
 <li>Merges/pushes to <code>main</code> trigger <a href="workflows/pushrelease.yml">pushrelease.yml</a>: check, auto-bump version tag, GitHub release with binaries, then pkgdown site deploy.</li>
-<li>Commenting <code>/document</code> or <code>/style</code> on a PR triggers <a href="workflows/prcommands.yml">prcommands.yml</a>, which runs <code><a href="https://roxygen2.r-lib.org/reference/roxygenize.html" class="external-link">roxygen2::roxygenise()</a></code> or <code>styler::style_pkg()</code> and pushes the result back to the PR branch.</li>
-<li>Commits should reference an existing GitHub issue number (<code>#123</code>), see below.</li>
+<li>No workflow runs on a PR comment, as a comment trigger can run with a write token for any commenter. Run <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code> and <code>styler::style_pkg()</code> locally, and commit the result.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="versioning">Versioning<a class="anchor" aria-label="anchor" href="#versioning"></a></h3>
-<p>The package is versioned according to <a href="https://www.jvandemo.com/a-simple-guide-to-semantic-versioning/" class="external-link">semantic versioning</a>, i.e. Major.Minor.Patch. Every PR into <code>main</code> must bump the <code>Version</code> field in <code>DESCRIPTION</code> by the appropriate increment, and say the new version number in the PR title; CI checks both.</p>
+<p>The package is versioned according to <a href="https://www.jvandemo.com/a-simple-guide-to-semantic-versioning/" class="external-link">semantic versioning</a>, i.e. Major.Minor.Patch. Every PR into <code>main</code> must bump the <code>Version</code> field in <code>DESCRIPTION</code> by the appropriate increment, and say the new version number in the PR title; CI checks both. The newest heading in <code>NEWS.md</code> must give the same version.</p>
+</div>
+<div class="section level3">
+<h3 id="checking-downstream-packages">Checking downstream packages<a class="anchor" aria-label="anchor" href="#checking-downstream-packages"></a></h3>
+<p><a href="https://www.manydata.ch/" class="external-link">manydata</a> has <a href="https://globalgov.github.io/messydates/">messydates</a> under <code>Depends</code>, and <a href="https://stocnet.github.io/autograph/" class="external-link">autograph</a>, <a href="https://globalgov.github.io/manystates/" class="external-link">manystates</a>, and <a href="http://henriquesposito.com/poldis/" class="external-link">poldis</a> have it under <code>Suggests</code>. A change to the <code>mdate</code> class, to what a function returns, or to a name can break them until their own next release. Before committing such a change:</p>
+<ol style="list-style-type: decimal"><li>Build the package from a clean copy and install it into a separate library: <code>R CMD INSTALL --library=&lt;lib&gt; messydates_&lt;version&gt;.tar.gz</code>.</li>
+<li>Run the test suite of each downstream package against that library, e.g. <code>R_LIBS=&lt;lib&gt; Rscript -e "devtools::test('&lt;path to manydata&gt;', stop_on_failure = FALSE)"</code>, and their examples and vignettes, since those are checked on CRAN too.</li>
+<li>Compare against the same run on an unchanged <code>develop</code>, so that a failure that was already there is not taken for a new one.</li>
+<li>Read the backtraces rather than the counts. A failure inside a downstream package’s own <code>R/</code> code is a real break: keep a shim for the old behaviour (see <a href="#deprecation">Deprecation</a>), or wait until that package is fixed and released. A failure in its <code>tests/</code> is usually an expectation to update there.</li>
+</ol><p>The <code>Reverse dependencies</code> job in <a href="workflows/prchecks.yml">prchecks.yml</a> only checks that the CRAN releases still find every <a href="https://globalgov.github.io/messydates/">messydates</a> object they use. It does not run their tests or examples, so it does not replace this check.</p>
+</div>
+<div class="section level3">
+<h3 id="releasing-to-cran">Releasing to CRAN<a class="anchor" aria-label="anchor" href="#releasing-to-cran"></a></h3>
+<p>Once the pull request into <code>main</code> passes its checks:</p>
+<ol style="list-style-type: decimal"><li>Check that the <code>Version</code> in <code>DESCRIPTION</code> equals the newest heading in <code>NEWS.md</code>, and that every bullet under it describes something a user can see.</li>
+<li>Build a tarball from a clean copy of the repository and run <code>R CMD check --as-cran --run-donttest</code> on it. Read every note.</li>
+<li>Check the <em>CRAN releases</em> of all reverse dependencies against the new build: download their source tarballs and run <code>R CMD check</code> on each, with the new <a href="https://globalgov.github.io/messydates/">messydates</a> first in the library path. CRAN runs the same check, and a failure there stops the submission.</li>
+<li>Where a downstream package had to change to work with this release, its own release must be on CRAN first, and must require the <a href="https://globalgov.github.io/messydates/">messydates</a> version it needs (<code>messydates (&gt;= x.y.z)</code>), so that CRAN never pairs it with an older one.</li>
+<li>Write <code>cran-comments.md</code> from the results of these checks, not from the last release: the environments that were really tested, the counts of errors, warnings, and notes, the full text of each note with a sentence on why it is acceptable, and the result for each reverse dependency.</li>
+<li>CRAN notes a package with more than six releases in the past 180 days (“Number of updates in past 6 months”). Count the releases on CRAN and in its archive before submitting, and say why the release cannot wait if the note will occur.</li>
+<li>Submit with <code><a href="https://devtools.r-lib.org/reference/submit_cran.html" class="external-link">devtools::submit_cran()</a></code>, and tag the release only once CRAN has accepted it, since the version may have to move if CRAN asks for changes.</li>
+</ol></div>
+</div>
+<div class="section level2">
+<h2 id="git-for-new-contributors">Git for new contributors<a class="anchor" aria-label="anchor" href="#git-for-new-contributors"></a></h2>
+<p><code>globalgov</code> projects are maintained using the git version control system. A plain-English introduction to git can be found <a href="https://blog.red-badger.com/2016/11/29/gitgithub-in-plain-english" class="external-link">here</a>. I recommend you read this before continuing. A more recent motivation can be found <a href="https://www.r-bloggers.com/2024/04/git-gud-version-control-best-practices/" class="external-link">here</a>. It will explain the basics of git version control, committing and repos, pulling and pushing, branching and merging.</p>
+<p>Using git from the command line on your lap- or desktop can be intimidating, but I recommend <a href="https://git-fork.com" class="external-link">Fork</a> software for Mac and Windows. This allows mostly visual management of commits, diffs, branches, etc. There are various other git software packages available, but this one is fairly fully featured.</p>
+<p>The GitHub page allows to access the issues assigned to you and check the commits. You can also access the documents in the repository, although this won’t be necessary after you have cloned it on your computer via Fork.</p>
+<div class="section level3">
+<h3 id="fork">Fork<a class="anchor" aria-label="anchor" href="#fork"></a></h3>
+<div class="section level4">
+<h4 id="cloning">Cloning<a class="anchor" aria-label="anchor" href="#cloning"></a></h4>
+<p>Once you have downloaded Fork, the first thing you have to do is to clone the remote repository on your computer. Before cloning, you will be able to choose on which <code>branch</code> you want to work: develop or main.</p>
+</div>
+<div class="section level4">
+<h4 id="pull">Pull<a class="anchor" aria-label="anchor" href="#pull"></a></h4>
+<p>This command allows you to <code>pull</code> changes from the remote repository to your local repository. Make sure you do that before starting working on your files so you have the newest versions. When pulling, make sure you choose main or develop, depending on the branch you decided to work with. Once you pulled, you have now all the new commits and files and you can start working on your assigned tasks. Note that you can access and open the files either from the Finder or from Fork.</p>
+</div>
+<div class="section level4">
+<h4 id="commit-and-push">Commit and Push<a class="anchor" aria-label="anchor" href="#commit-and-push"></a></h4>
+<p>Once you have made modifications on a file and saved them, it will appear in your <code>commit</code> window. Here you can control one last time your file, write the commit message with the issue reference (see <a href="#newsmd-conventions"><code>NEWS.md</code> conventions</a>) and commit. Once your commit is ready, you can <code>push</code> them to the origin/main repository. Note that you can click the “push immediately” box in the commit window if you don’t want to do it in two steps. If you are working on a separate branch, it is important to select this branch when pushing to origin/main.</p>
+</div>
 </div>
 </div>
 </div>

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,19 +42,23 @@
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">is_messydate</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_intersecting</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="fu">date_is_intersecting</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, within <span class="op">=</span> <span class="fl">0</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_subset</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="fu">date_is_subset</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, approx_range <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_similar</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
+<span><span class="fu">date_is_similar</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_precise</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu">date_is_precise</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_uncertain</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu">date_is_uncertain</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_approximate</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu">date_is_approximate</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">is_bce</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">date_is_open</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">date_is_bce</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">date_is_empty</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -63,6 +67,21 @@
 
 <dl><dt id="arg-x-y">x, y<a class="anchor" aria-label="anchor" href="#arg-x-y"></a></dt>
 <dd><p><code>mdate</code> or other class objects</p></dd>
+
+
+<dt id="arg-within">within<a class="anchor" aria-label="anchor" href="#arg-within"></a></dt>
+<dd><p>A tolerance in days, 0 or more.
+Two dates intersect within <code>within</code> days if one of the days of <code>x</code> and
+one of the days of <code>y</code> are at most <code>within</code> days apart.
+The tolerance applies to every date, after any widening by
+<code>approx_range</code>. A time of day is ignored, and dates before the common
+era give <code>NA</code> when <code>within</code> is above 0.</p></dd>
+
+
+<dt id="arg-approx-range">approx_range<a class="anchor" aria-label="anchor" href="#arg-approx-range"></a></dt>
+<dd><p>Range to widen approximate values (<code>~</code> or <code>%</code>) by
+before the test, as in <code><a href="convert_expand.html">compatible_dates()</a></code>. 0 (the default) ignores
+the marks.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -74,26 +93,44 @@
 
 <ul><li><p><code>is_messydate()</code>: tests whether the object inherits the <code>mdate</code> class.
 If more rigorous validation is required, see <code><a href="class_mdate.html">validate_messydate()</a></code>.</p></li>
-<li><p><code>is_intersecting()</code>: tests whether there is any intersection between
-two messy dates, leveraging <code><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect()</a></code>.</p></li>
-<li><p><code>is_subset()</code>: tests whether one or more messy date can be found
-within a messy date range or set.</p></li>
-<li><p><code>is_similar()</code>: tests whether two dates contain similar components.
+<li><p><code>date_is_intersecting()</code>: tests whether each date in <code>x</code> can share
+a day with the matching date in <code>y</code>, or, with <code>within</code>, can fall within
+<code>within</code> days of it.
+It is <code>TRUE</code> exactly when <code><a href="operate_within.html">date_by_intersecting()</a></code> is above 0.
+<code>x</code> and <code>y</code> are recycled to a common length, as in base R.
+The empty set, <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>, shares no day with any date.</p></li>
+<li><p><code>date_is_subset()</code>: tests whether all the dates of each value
+in <code>x</code> are also in the matching value in <code>y</code>.
+<code>x</code> and <code>y</code> are recycled to a common length, as in base R.
+The empty set, <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>, is a subset of every date.</p></li>
+<li><p><code>date_is_similar()</code>: tests whether two dates contain similar components.
 This can be useful for identifying dates that may be typos of one another.</p></li>
-<li><p><code>is_precise()</code>: tests whether a date (or date-time) is
+<li><p><code>date_is_precise()</code>: tests whether a date (or date-time) is
 precise, i.e. a full "yyyy-mm-dd", optionally with a time of day (down
 to the hour, minute, or second) and time zone. Non-precise dates
 contain markers that they are approximate (i.e. ~), unreliable (i.e.
 ?), are incomplete (e.g. year or year-month only, or a date with an
 unspecified <code>X</code> component), or are date ranges and sets.</p></li>
-<li><p><code>is_uncertain()</code>: tests whether a date is uncertain (i.e. contains ?).</p></li>
-<li><p><code>is_approximate()</code>: tests whether a date is approximate (i.e. contains ~).</p></li>
-<li><p><code>is_bce()</code>: tests whether one or more messy dates are found
+<li><p><code>date_is_uncertain()</code>: tests whether a date is uncertain (i.e. contains ?).</p></li>
+<li><p><code>date_is_approximate()</code>: tests whether a date is approximate (i.e. contains ~).</p></li>
+<li><p><code>date_is_open()</code>: tests whether a date is an open range,
+that is, "on or before" a date (e.g. <code>..2012-06-02</code>) or
+"on or after" a date (e.g. <code>2012-06-02..</code>).
+An open member of a set also makes the set open.</p></li>
+<li><p><code>date_is_bce()</code>: tests whether one or more messy dates are found
 before the common era, i.e. carry a negative (astronomical) year.
 Note that astronomical year zero (<code>"0000"</code>, historically 1 BCE) is not
 sign-negative and so returns <code>FALSE</code>; it is handled natively as a
 non-negative year throughout, which R's proleptic Gregorian <code>Date</code>
 supports directly.</p></li>
+<li><p><code>date_is_empty()</code>: tests whether a messy date is the empty set,
+written <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code>.
+The empty set names no dates. It is the result, for example, of an
+intersection of two dates that do not overlap.
+ISO 8601-2:2019 requires a set to have at least one member,
+so <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> is a messydates extension to the standard.
+A missing value (<code>NA</code>) is not the empty set: <code>NA</code> is a date that is not
+known, and <code><a href="https://rdrr.io/r/base/Paren.html" class="external-link">{}</a></code> is known to contain no date.</p></li>
 </ul></div>
 
     <div class="section level2">
@@ -102,32 +139,34 @@ supports directly.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="fu">is_messydate</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2012-01-01"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">is_intersecting</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-01..2012-02-22"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_intersecting</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02-01..2012-02-22"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">is_subset</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-01"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_subset</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-01..2012-01-03"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_subset</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-01"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">is_similar</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-06-02"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02-06"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
-<span class="r-in"><span><span class="fu">is_similar</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-06-22"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02-06"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
-<span class="r-in"><span><span class="fu">is_precise</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02"</span>, <span class="st">"2012-06"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">date_is_intersecting</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-01"</span>, <span class="st">"2012-01"</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-01-01..2012-02-22"</span>, <span class="st">"2012-02-01..2012-02-22"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE FALSE</span>
-<span class="r-in"><span><span class="fu">is_precise</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02 14:30:00"</span>, <span class="st">"2012-06-02 ~14"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># two records of an event can match if their dates are within a day</span></span></span>
+<span class="r-in"><span><span class="fu">date_is_intersecting</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-31"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02-01"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  within <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span><span class="fu">date_is_subset</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-01-01"</span>, <span class="st">"2012-01-01..2012-01-03"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"2012-01-01"</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-01"</span>, <span class="st">"2012-01"</span>, <span class="st">"2012-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE  TRUE FALSE</span>
+<span class="r-in"><span><span class="fu">date_is_similar</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-06-02"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02-06"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span><span class="fu">date_is_similar</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-06-22"</span><span class="op">)</span>, <span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-02-06"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
+<span class="r-in"><span><span class="fu">date_is_precise</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02"</span>, <span class="st">"2012-06"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE FALSE</span>
-<span class="r-in"><span><span class="fu">is_uncertain</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02"</span>, <span class="st">"2012-06-02?"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">date_is_precise</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02 14:30:00"</span>, <span class="st">"2012-06-02 ~14"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE FALSE</span>
+<span class="r-in"><span><span class="fu">date_is_uncertain</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02"</span>, <span class="st">"2012-06-02?"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE  TRUE</span>
-<span class="r-in"><span><span class="fu">is_approximate</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02~"</span>, <span class="st">"2012-06-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">date_is_approximate</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02~"</span>, <span class="st">"2012-06-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE FALSE</span>
-<span class="r-in"><span><span class="fu">is_bce</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02"</span>, <span class="st">"-2012-06-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">date_is_open</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"..2012-06-02"</span>, <span class="st">"2012-06-02.."</span>, <span class="st">"2012-06-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE  TRUE FALSE</span>
+<span class="r-in"><span><span class="fu">date_is_bce</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-06-02"</span>, <span class="st">"-2012-06-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE  TRUE</span>
+<span class="r-in"><span><span class="fu">date_is_empty</span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"{}"</span>, <span class="st">"2012-06-02"</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  TRUE FALSE    NA</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

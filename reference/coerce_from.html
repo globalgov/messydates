@@ -8,7 +8,7 @@ For example, one might wish to use the earliest possible date
 in any ranges of dates (min), the latest possible date (max),
 some notion of a central tendency (mean, median, or modal),
 or even a random selection from among the candidate dates.
-These functions then, building on expand() and the resolve functions,
+These functions then, building on compatible_dates() and the resolve functions,
 are particularly useful in converting back out of the mdate class
 for use with existing methods and models,
 especially for checking the robustness of results."><meta property="og:description" content="These functions coerce objects of mdate class to
@@ -20,7 +20,7 @@ For example, one might wish to use the earliest possible date
 in any ranges of dates (min), the latest possible date (max),
 some notion of a central tendency (mean, median, or modal),
 or even a random selection from among the candidate dates.
-These functions then, building on expand() and the resolve functions,
+These functions then, building on compatible_dates() and the resolve functions,
 are particularly useful in converting back out of the mdate class
 for use with existing methods and models,
 especially for checking the robustness of results."></head><body>
@@ -31,7 +31,7 @@ especially for checking the robustness of results."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">messydates</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@ these functions know how to resolve multiple dates into a single date.</p>
 in any ranges of dates (<code>min</code>), the latest possible date (<code>max</code>),
 some notion of a central tendency (<code>mean</code>, <code>median</code>, or <code>modal</code>),
 or even a <code>random</code> selection from among the candidate dates.</p>
-<p>These functions then, building on <code><a href="convert_expand.html">expand()</a></code> and the resolve functions,
+<p>These functions then, building on <code><a href="convert_expand.html">compatible_dates()</a></code> and the resolve functions,
 are particularly useful in converting back out of the <code>mdate</code> class
 for use with existing methods and models,
 especially for checking the robustness of results.</p>
@@ -77,22 +77,19 @@ especially for checking the robustness of results.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="va">x</span>, FUN <span class="op">=</span> <span class="va">vmin</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">FUN</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="va">x</span>, tz <span class="op">=</span> <span class="st">"UTC"</span>, FUN <span class="op">=</span> <span class="va">vmin</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct</a></span><span class="op">(</span><span class="va">x</span>, tz <span class="op">=</span> <span class="st">"UTC"</span>, <span class="va">FUN</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXlt</a></span><span class="op">(</span><span class="va">x</span>, tz <span class="op">=</span> <span class="st">"UTC"</span>, FUN <span class="op">=</span> <span class="va">vmin</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXlt</a></span><span class="op">(</span><span class="va">x</span>, tz <span class="op">=</span> <span class="st">"UTC"</span>, <span class="va">FUN</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'mdate'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">FUN</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S4 method for class 'mdate'</span></span>
 <span><span class="fu">as_datetime</span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
@@ -110,9 +107,16 @@ especially for checking the robustness of results.</p>
 <dd><p>A function that can be used to resolve expanded messy dates
 into a single date.
 For example, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code>, <code><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>,
-<code><a href="resolve_tendency.html">modal()</a></code>, and <code><a href="resolve_tendency.html">random()</a></code>. <code><a href="resolve_extrema.html">vmin()</a></code>, <code><a href="resolve_extrema.html">vmax()</a></code>, <code><a href="resolve_tendency.html">vmean()</a></code>, <code><a href="resolve_tendency.html">vmedian()</a></code>,
-<code><a href="resolve_tendency.html">vmodal()</a></code>, and <code><a href="resolve_tendency.html">vrandom()</a></code> are the vectorised equivalents, resolving
-each element separately rather than summarising the whole vector.</p></dd>
+<code><a href="resolve_tendency.html">modal()</a></code>, and <code><a href="resolve_probabilistically.html">random()</a></code>. <code><a href="resolve_extrema.html">vmin()</a></code>, <code><a href="resolve_extrema.html">vmax()</a></code>, <code><a href="resolve_tendency.html">vmean()</a></code>, <code><a href="resolve_tendency.html">vmedian()</a></code>,
+<code><a href="resolve_tendency.html">vmodal()</a></code>, and <code><a href="resolve_probabilistically.html">vrandom()</a></code> are the vectorised equivalents, resolving
+each element separately rather than summarising the whole vector.</p>
+<p>A precise value needs no <code>FUN</code>.
+If <code>x</code> holds an imprecise value and you do not give <code>FUN</code>,
+the function uses <code><a href="resolve_extrema.html">vmin()</a></code>, the earliest possible date,
+and states this rule in a message once in each session.
+In messydates 1.3.0, the message becomes a warning.
+In messydates 1.4.0, it becomes an error:
+then you must give <code>FUN</code> to convert an imprecise value.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -141,19 +145,16 @@ one. They do not support dates before the common era; use <code><a href="https:/
 for those.</p>
 <p><code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> places the (unresolved) <code>mdate</code> vector in a
 single-column data frame, as for any other vector.</p>
-<p><code><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list()</a></code> splits <code>x</code> into a list of length-one <code>mdate</code> objects,
-one per element, without resolving any of them.</p>
-<p><code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code> converts <code>x</code> to the number of days since 1970-01-01 (as
-for <code>as.double(as.Date(x))</code>), without resolving ranges, sets, or
-unspecified components first; it is mostly useful for already-precise
-dates.</p>
+<p><code><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double()</a></code> converts <code>x</code> to the number of days since 1970-01-01,
+as <code>as.double(as.Date(x, FUN))</code> does.
+An imprecise value is first resolved with <code>FUN</code>, as for <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>.</p>
 <p><code>{lubridate}</code>'s <code>as_date()</code> and <code>as_datetime()</code> also accept an <code>mdate</code>
 (delegating to <code><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date()</a></code>/<code><a href="https://rdrr.io/r/base/as.POSIXlt.html" class="external-link">as.POSIXct()</a></code> above, so the <code>FUN</code> resolver
 still applies).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="resolve_extrema.html">resolve_extrema()</a></code>, <code><a href="resolve_tendency.html">resolve_tendency()</a></code></p>
+    <div class="dont-index"><p><code><a href="resolve_extrema.html">resolve_extrema()</a></code>, <code><a href="resolve_tendency.html">resolve_tendency()</a></code>, <code><a href="resolve_probabilistically.html">resolve_probabilistically()</a></code></p>
 <p>Other coerce:
 <code><a href="coerce_to.html">coerce_to</a></code></p></div>
     </div>
@@ -171,7 +172,7 @@ still applies).</p>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span>, FUN <span class="op">=</span> <span class="va">vmodal</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2012-01-01"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span>, FUN <span class="op">=</span> <span class="va">vrandom</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2012-01-13"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2012-01-03"</span>
 <span class="r-in"><span><span class="co"># "1000 BC" is the astronomical year -0999 (year zero exists), whereas the</span></span></span>
 <span class="r-in"><span><span class="co"># signed ISO "-1000" below is astronomical year -1000</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"1000 BC"</span><span class="op">)</span>, FUN <span class="op">=</span> <span class="va">vmax</span><span class="op">)</span></span></span>
@@ -193,15 +194,10 @@ still applies).</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            x</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 2012-01-01</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2    2012-02</span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2012-01-01"</span>, <span class="st">"2012-02"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [[1]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "2012-01-01"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [[2]]</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  'mdate' chr "2012-02"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double</a></span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01-01"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15340</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/double.html" class="external-link">as.double</a></span><span class="op">(</span><span class="fu"><a href="coerce_to.html">as_messydate</a></span><span class="op">(</span><span class="st">"2012-01"</span><span class="op">)</span>, FUN <span class="op">=</span> <span class="va">vmax</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15370</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -12,7 +12,7 @@ of a central tendency (`mean`, `median`, or `modal`), or even a `random`
 selection from among the candidate dates.
 
 These functions then, building on
-[`expand()`](https://globalgov.github.io/messydates/reference/convert_expand.md)
+[`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md)
 and the resolve functions, are particularly useful in converting back
 out of the `mdate` class for use with existing methods and models,
 especially for checking the robustness of results.
@@ -21,22 +21,19 @@ especially for checking the robustness of results.
 
 ``` r
 # S3 method for class 'mdate'
-as.Date(x, FUN = vmin, ...)
+as.Date(x, FUN, ...)
 
 # S3 method for class 'mdate'
-as.POSIXct(x, tz = "UTC", FUN = vmin, ...)
+as.POSIXct(x, tz = "UTC", FUN, ...)
 
 # S3 method for class 'mdate'
-as.POSIXlt(x, tz = "UTC", FUN = vmin, ...)
+as.POSIXlt(x, tz = "UTC", FUN, ...)
 
 # S3 method for class 'mdate'
 as.data.frame(x, ...)
 
 # S3 method for class 'mdate'
-as.list(x, ...)
-
-# S3 method for class 'mdate'
-as.double(x, ...)
+as.double(x, FUN, ...)
 
 # S4 method for class 'mdate'
 as_datetime(x, ...)
@@ -58,16 +55,24 @@ as_datetime(x, ...)
   [`median()`](https://rdrr.io/r/stats/median.html),
   [`modal()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md),
   and
-  [`random()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md).
+  [`random()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md).
   [`vmin()`](https://globalgov.github.io/messydates/reference/resolve_extrema.md),
   [`vmax()`](https://globalgov.github.io/messydates/reference/resolve_extrema.md),
   [`vmean()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md),
   [`vmedian()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md),
   [`vmodal()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md),
   and
-  [`vrandom()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md)
+  [`vrandom()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md)
   are the vectorised equivalents, resolving each element separately
   rather than summarising the whole vector.
+
+  A precise value needs no `FUN`. If `x` holds an imprecise value and
+  you do not give `FUN`, the function uses
+  [`vmin()`](https://globalgov.github.io/messydates/reference/resolve_extrema.md),
+  the earliest possible date, and states this rule in a message once in
+  each session. In messydates 1.3.0, the message becomes a warning. In
+  messydates 1.4.0, it becomes an error: then you must give `FUN` to
+  convert an imprecise value.
 
 - ...:
 
@@ -101,14 +106,10 @@ era; use [`as.Date()`](https://rdrr.io/r/base/as.Date.html) for those.
 the (unresolved) `mdate` vector in a single-column data frame, as for
 any other vector.
 
-[`as.list()`](https://rdrr.io/r/base/list.html) splits `x` into a list
-of length-one `mdate` objects, one per element, without resolving any of
-them.
-
 [`as.double()`](https://rdrr.io/r/base/double.html) converts `x` to the
-number of days since 1970-01-01 (as for `as.double(as.Date(x))`),
-without resolving ranges, sets, or unspecified components first; it is
-mostly useful for already-precise dates.
+number of days since 1970-01-01, as `as.double(as.Date(x, FUN))` does.
+An imprecise value is first resolved with `FUN`, as for
+[`as.Date()`](https://rdrr.io/r/base/as.Date.html).
 
 `{lubridate}`'s `as_date()` and `as_datetime()` also accept an `mdate`
 (delegating to
@@ -118,7 +119,8 @@ above, so the `FUN` resolver still applies).
 ## See also
 
 [`resolve_extrema()`](https://globalgov.github.io/messydates/reference/resolve_extrema.md),
-[`resolve_tendency()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md)
+[`resolve_tendency()`](https://globalgov.github.io/messydates/reference/resolve_tendency.md),
+[`resolve_probabilistically()`](https://globalgov.github.io/messydates/reference/resolve_probabilistically.md)
 
 Other coerce:
 [`coerce_to`](https://globalgov.github.io/messydates/reference/coerce_to.md)
@@ -137,7 +139,7 @@ as.Date(as_messydate("2012-01"), FUN = vmedian)
 as.Date(as_messydate("2012-01"), FUN = vmodal)
 #> [1] "2012-01-01"
 as.Date(as_messydate("2012-01"), FUN = vrandom)
-#> [1] "2012-01-13"
+#> [1] "2012-01-03"
 # "1000 BC" is the astronomical year -0999 (year zero exists), whereas the
 # signed ISO "-1000" below is astronomical year -1000
 as.Date(as_messydate("1000 BC"), FUN = vmax)
@@ -159,13 +161,8 @@ as.data.frame(as_messydate(c("2012-01-01", "2012-02")))
 #>            x
 #> 1 2012-01-01
 #> 2    2012-02
-as.list(as_messydate(c("2012-01-01", "2012-02")))
-#> [[1]]
-#>  'mdate' chr "2012-01-01"
-#> 
-#> [[2]]
-#>  'mdate' chr "2012-02"
-#> 
 as.double(as_messydate("2012-01-01"))
 #> [1] 15340
+as.double(as_messydate("2012-01"), FUN = vmax)
+#> [1] 15370
 ```

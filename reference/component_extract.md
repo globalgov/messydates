@@ -48,10 +48,10 @@ second(x, ...)
 # S3 method for class 'mdate'
 tz(x, ...)
 
-precision(x)
+precision(x, ...)
 
 # S3 method for class 'mdate'
-precision(x)
+precision(x, approx_range = 0, ...)
 ```
 
 ## Arguments
@@ -62,8 +62,14 @@ precision(x)
 
 - ...:
 
-  Additional arguments passed to or from other methods (accepted for
-  compatibility with the `{lubridate}` generics; unused).
+  Not used. Any further argument is an error.
+
+- approx_range:
+
+  For `precision()`, the range to widen approximate values (`~` or `%`)
+  by, as in
+  [`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md).
+  0 (the default) ignores the marks.
 
 ## Value
 
@@ -97,7 +103,9 @@ date measured to the month will return a precision score of between
 \\1/28\\ and \\1/31\\, and annual measures will have a precision of
 between \\1/365\\ and \\1/366\\. Times of day extend the same scale
 below the day: a date-time measured to the hour returns 24, to the
-minute 1440, and to the second 86400.
+minute 1440, and to the second 86400. With `approx_range` above 0, an
+approximate value counts the dates that the widening adds, as in
+[`compatible_dates()`](https://globalgov.github.io/messydates/reference/convert_expand.md).
 
 ## Examples
 
@@ -118,6 +126,8 @@ tz(as_messydate("2012-02-03 14:30:00+02:00"))
 #> [1] "+02:00"
 precision(as_messydate(c("2012-02-03","2012","2012-02")))
 #> [1] 1.00000000 0.00273224 0.03448276
+precision(as_messydate("2012-02-03~"), approx_range = 3)
+#> [1] 0.1428571
 precision(as_messydate("2012-02-03 14:30"))
 #> [1] 1440
 ```

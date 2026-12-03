@@ -18,6 +18,9 @@
   - `c()` combines `mdate` with character, `Date`, and `POSIXct` values
   - `c(x)` on a single `mdate` keeps its class
   - Text that names no date is still an error in `c()` and `[<-`
+- Added `is.finite()`, `is.infinite()`, and `is.nan()` for `mdate`
+  - The `vctrs` defaults gave an error, which stopped `ggplot2` plots of an `mdate` column
+  - `is.finite()` gives `TRUE` for each date that is not missing
 - Accelerated `[`, `[[`, `[<-`, `[[<-`, `c()`, `rep()`, and `unique()`
   - The `vctrs` methods replace hand-written ones that parsed each value again
   - `as.list()` and `duplicated()` also come from `vctrs` now

@@ -149,3 +149,12 @@ test_that("unique and duplicated methods work", {
   z <- as_messydate(c("[2019-01-01,2019-02-02]", "[2019-01-01,2019-02-02]"))
   expect_identical(unique(z), as_messydate("[2019-01-01,2019-02-02]"))
 })
+
+test_that("is.finite(), is.infinite(), and is.nan() give the answers for a date", {
+  x <- as_messydate(c("2012-01-01", "2012~", "..2012", NA, "{}"))
+  names(x) <- c("a", "b", "c", "d", "e")
+  expect_identical(is.finite(x), c(a = TRUE, b = TRUE, c = TRUE, d = FALSE, e = TRUE))
+  expect_identical(is.infinite(x), c(a = FALSE, b = FALSE, c = FALSE, d = FALSE, e = FALSE))
+  expect_identical(is.nan(x), c(a = FALSE, b = FALSE, c = FALSE, d = FALSE, e = FALSE))
+  expect_identical(is.finite(new_messydate()), logical(0))
+})

@@ -23,6 +23,12 @@
 #'   sets of dates they expand to, so two values that could refer to the same
 #'   date but are written differently (e.g. `"2012-01"` and
 #'   `"2012-01-01..2012-01-31"`) are treated as distinct.
+#'
+#'   `is.finite()` is `TRUE` for each date that is not missing, and
+#'   `is.infinite()` and `is.nan()` are always `FALSE`: a messy date is
+#'   imprecise, but it is never infinite or not a number. An open range,
+#'   such as `"..2012"`, is also finite. Packages such as `ggplot2` call these
+#'   functions on each column.
 #' @name class_methods
 #' @examples
 #' d <- as_messydate(c("2012-01-01", "2012-02-01", "2012-03-01"))
@@ -108,6 +114,35 @@ vec_cast.mduration.mduration <- function(x, to, ...) x
 
 #' @export
 vec_cast.character.mduration <- function(x, to, ...) unclass_vctr(x)
+
+# Numeric tests -------------------------------------------------------------
+# vctrs sends is.finite(), is.infinite() and is.nan() to vec_math(), which
+# has no method for a character-based class and stops. These give the
+# answers for a date, keeping the names of x as base R does.
+
+#' @rdname class_methods
+#' @export
+is.finite.mdate <- function(x) {
+  out <- !is.na(unclass_vctr(x))
+  names(out) <- names(x)
+  out
+}
+
+#' @rdname class_methods
+#' @export
+is.infinite.mdate <- function(x) {
+  out <- rep(FALSE, length(x))
+  names(out) <- names(x)
+  out
+}
+
+#' @rdname class_methods
+#' @export
+is.nan.mdate <- function(x) {
+  out <- rep(FALSE, length(x))
+  names(out) <- names(x)
+  out
+}
 
 # Helpers -------------------------------------------------------------------
 

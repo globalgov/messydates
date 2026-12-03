@@ -4,11 +4,20 @@
 \alias{class_methods}
 \alias{vec_ptype2.mdate.mdate}
 \alias{vec_cast.mdate.mdate}
+\alias{is.finite.mdate}
+\alias{is.infinite.mdate}
+\alias{is.nan.mdate}
 \title{Vector methods for \code{mdate} objects}
 \usage{
 \method{vec_ptype2}{mdate.mdate}(x, y, ...)
 
 \method{vec_cast}{mdate.mdate}(x, to, ...)
+
+\method{is.finite}{mdate}(x)
+
+\method{is.infinite}{mdate}(x)
+
+\method{is.nan}{mdate}(x)
 }
 \arguments{
 \item{x, y}{Vectors to combine or convert.}
@@ -41,6 +50,12 @@ needs an explicit resolution, see \code{as.Date()}.
 sets of dates they expand to, so two values that could refer to the same
 date but are written differently (e.g. \code{"2012-01"} and
 \code{"2012-01-01..2012-01-31"}) are treated as distinct.
+
+\code{is.finite()} is \code{TRUE} for each date that is not missing, and
+\code{is.infinite()} and \code{is.nan()} are always \code{FALSE}: a messy date is
+imprecise, but it is never infinite or not a number. An open range,
+such as \code{"..2012"}, is also finite. Packages such as \code{ggplot2} call these
+functions on each column.
 }
 \examples{
 d <- as_messydate(c("2012-01-01", "2012-02-01", "2012-03-01"))
